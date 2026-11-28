@@ -1,339 +1,705 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080808">
-  <title>VIPERR 2026</title>
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#070707">
+<title>VIPERR 2026</title>
 
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=Oswald:wght@500;600;700&display=swap');
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
 
-    * { box-sizing: border-box; }
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Oswald:wght@500;600;700&display=swap');
 
-    body {
-      margin: 0;
-      background: #080808;
-      color: white;
-      font-family: Inter, sans-serif;
-      padding-bottom: 90px;
+:root {
+    --bg: #070707;
+    --bg2: #101010;
+    --red: #ff002d;
+    --red-light: #ff3658;
+    --panel: #121212;
+    --panel2: #191919;
+    --text: #ffffff;
+    --muted: #888888;
+    --border: #282828;
+}
+
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+        radial-gradient(
+            circle at 50% -10%,
+            rgba(255, 0, 45, 0.18),
+            transparent 35%
+        ),
+        linear-gradient(
+            180deg,
+            #090909 0%,
+            #050505 100%
+        );
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    padding-bottom: 100px;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.app {
+    width: 100%;
+    max-width: 650px;
+    margin: auto;
+    padding: 20px 17px;
+}
+
+/* HEADER */
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+.logo {
+    font-family: 'Oswald', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: var(--red);
+}
+
+.year {
+    color: var(--red-light);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+/* HERO */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    min-height: 300px;
+    padding: 27px;
+    border-radius: 22px;
+    border: 1px solid #302027;
+
+    background:
+        radial-gradient(
+            circle at 85% 20%,
+            rgba(255, 0, 45, 0.28),
+            transparent 42%
+        ),
+        linear-gradient(
+            135deg,
+            #1c1517,
+            #090909 75%
+        );
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.hero::after {
+    content: "V";
+    position: absolute;
+    right: -15px;
+    bottom: -95px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 300px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.025);
+    pointer-events: none;
+}
+
+.hero small {
+    color: var(--red-light);
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+.hero h1 {
+    position: relative;
+    z-index: 1;
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(65px, 15vw, 85px);
+    line-height: 0.9;
+    margin: 22px 0;
+    font-weight: 700;
+}
+
+.hero h1 span {
+    color: var(--red);
+}
+
+.hero p {
+    position: relative;
+    z-index: 1;
+    max-width: 260px;
+    color: #aaa;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.main-btn {
+    position: relative;
+    z-index: 2;
+    width: fit-content;
+    margin-top: 15px;
+    padding: 14px 20px;
+    background: var(--red);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    transition: 0.2s;
+}
+
+.main-btn:active {
+    transform: scale(0.96);
+}
+
+/* SECTIONS */
+
+.section-title {
+    margin: 30px 0 16px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.section-label {
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+/* NEWS */
+
+.news-card {
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 12px;
+    padding: 18px;
+    background: linear-gradient(135deg, #171717, #101010);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    transition: 0.2s;
+}
+
+.news-card:active {
+    border-color: var(--red);
+}
+
+.news-card small {
+    color: var(--red-light);
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.news-card h3 {
+    margin: 10px 0 7px;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.news-card p {
+    margin: 0;
+    color: #999;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+/* PAGES */
+
+.page {
+    display: none;
+    animation: appear 0.25s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(7px);
     }
-
-    :root {
-      --red: #ff1738;
-      --panel: #151515;
-      --muted: #888;
+    to {
+        opacity: 1;
+        transform: translateY(0);
     }
+}
 
+/* TRACK VOTING */
+
+.track {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 15px;
+    margin-bottom: 10px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+}
+
+.track-info {
+    min-width: 0;
+}
+
+.track-info strong {
+    display: block;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.track-info small {
+    display: block;
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.track button {
+    flex-shrink: 0;
+    padding: 10px 13px;
+    background: #35101a;
+    color: var(--red-light);
+    border: 1px solid #57202c;
+    border-radius: 8px;
+    font-size: 10px;
+    font-weight: 900;
+}
+
+.track button:disabled {
+    background: var(--red);
+    color: white;
+    border-color: var(--red);
+}
+
+.vote-description {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.7;
+    margin-bottom: 18px;
+}
+
+/* MEMES */
+
+.meme {
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 12px;
+    padding: 26px 18px;
+    background:
+        radial-gradient(
+            circle at 100% 0%,
+            rgba(255,0,45,0.18),
+            transparent 55%
+        ),
+        #151515;
+    border: 1px solid #392027;
+    border-radius: 16px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 24px;
+    font-weight: 600;
+}
+
+.meme small {
+    display: block;
+    margin-bottom: 12px;
+    color: var(--red-light);
+    font-family: 'Inter', sans-serif;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+/* NAVIGATION */
+
+.tabs {
+    position: fixed;
+    z-index: 10;
+    bottom: 0;
+    left: 0;
+    right: 0;
+
+    background: rgba(12,12,12,0.96);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+
+    border-top: 1px solid var(--border);
+
+    padding: 12px 5px;
+    padding-bottom: calc(12px + env(safe-area-inset-bottom));
+}
+
+.tab-inner {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    max-width: 600px;
+    margin: auto;
+}
+
+.tabs button {
+    padding: 6px 2px;
+    background: transparent;
+    border: none;
+    color: #777;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+.tabs button .icon {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 19px;
+}
+
+.tabs button.active {
+    color: var(--red);
+}
+
+.tabs button:active {
+    transform: scale(0.94);
+}
+
+/* FOOTER */
+
+.footer {
+    margin-top: 30px;
+    padding: 15px 0;
+    color: #555;
+    font-size: 9px;
+    text-align: center;
+    letter-spacing: 1px;
+}
+
+/* DESKTOP */
+
+@media (min-width: 600px) {
     .app {
-      max-width: 600px;
-      margin: auto;
-      padding: 20px 16px;
-    }
-
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 25px;
-    }
-
-    .logo {
-      font: 700 26px Oswald;
-      letter-spacing: 2px;
-    }
-
-    .logo span { color: var(--red); }
-
-    .year {
-      color: var(--red);
-      font-size: 11px;
-      letter-spacing: 2px;
+        padding-top: 30px;
     }
 
     .hero {
-      min-height: 290px;
-      padding: 25px;
-      border-radius: 22px;
-      background:
-        radial-gradient(circle at 85% 20%, #79152b, transparent 40%),
-        linear-gradient(135deg, #242424, #090909);
-      border: 1px solid #333;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
+        min-height: 340px;
     }
 
-    .hero small {
-      color: var(--red);
-      letter-spacing: 3px;
-      font-weight: 800;
+    .news-card:hover {
+        border-color: #58202d;
     }
+}
 
-    h1 {
-      font: 700 75px/.9 Oswald;
-      margin: 20px 0;
-    }
-
-    h1 span { color: var(--red); }
-
-    .hero p {
-      color: #aaa;
-      font-size: 12px;
-      line-height: 1.7;
-      max-width: 250px;
-    }
-
-    button {
-      cursor: pointer;
-      border: none;
-      font-family: inherit;
-    }
-
-    .main-btn {
-      background: var(--red);
-      color: white;
-      border-radius: 10px;
-      padding: 13px 18px;
-      font-weight: 800;
-      margin-top: 15px;
-      width: fit-content;
-    }
-
-    .section-title {
-      font: 600 23px Oswald;
-      margin: 30px 0 15px;
-    }
-
-    .news-card {
-      background: var(--panel);
-      border: 1px solid #292929;
-      border-radius: 15px;
-      padding: 17px;
-      margin-bottom: 12px;
-    }
-
-    .news-card small {
-      color: var(--red);
-      font-weight: 800;
-      letter-spacing: 2px;
-    }
-
-    .news-card h3 {
-      font-size: 15px;
-      margin-bottom: 7px;
-    }
-
-    .news-card p {
-      font-size: 11px;
-      color: #999;
-      line-height: 1.6;
-    }
-
-    .page { display: none; }
-    .page.active { display: block; }
-
-    .track {
-      background: var(--panel);
-      padding: 15px;
-      border-radius: 12px;
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border: 1px solid #292929;
-    }
-
-    .track button {
-      background: #32101a;
-      color: #ff536b;
-      border-radius: 8px;
-      padding: 9px 13px;
-      font-weight: 800;
-    }
-
-    .track button:disabled {
-      background: var(--red);
-      color: white;
-    }
-
-    .tabs {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: #101010;
-      border-top: 1px solid #292929;
-      display: flex;
-      justify-content: space-around;
-      padding: 14px 5px;
-      padding-bottom: calc(14px + env(safe-area-inset-bottom));
-    }
-
-    .tabs button {
-      background: transparent;
-      color: #777;
-      font-size: 10px;
-      font-weight: 800;
-    }
-
-    .tabs button.active { color: var(--red); }
-
-    .meme {
-      background: linear-gradient(135deg, #35101c, #151515);
-      border: 1px solid #48202a;
-      border-radius: 15px;
-      padding: 25px 15px;
-      margin-bottom: 12px;
-      font: 600 23px Oswald;
-    }
-
-  </style>
+</style>
 </head>
 
 <body>
+
 <div class="app">
 
 <header>
-  <div class="logo">VIPERR<span>.</span></div>
-  <div class="year">2026 / UNDERGROUND</div>
+    <div class="logo">VIPERR<span>.</span></div>
+    <div class="year">2026 / UNDERGROUND</div>
 </header>
 
+<!-- HOME -->
+
 <section id="home" class="page active">
-  <div class="hero">
-    <small>WELCOME TO THE NEW ERA</small>
-    <h1>VIPERR<br><span>2026</span></h1>
-    <p>Music. Culture. Underground. Всё о новой музыкальной волне.</p>
-    <button class="main-btn" onclick="openPage('news')">
-      EXPLORE →
-    </button>
-  </div>
 
-  <h2 class="section-title">LATEST UPDATES</h2>
+    <div class="hero">
+        <small>WELCOME TO THE NEW ERA</small>
 
-  <div class="news-card">
-    <small>9MICE</small>
-    <h3>9mice — музыкальная эволюция</h3>
-    <p>Новости, музыка и визуальный стиль артиста.</p>
-  </div>
+        <h1>
+            VIPERR<br>
+            <span>2026</span>
+        </h1>
 
-  <div class="news-card">
-    <small>KAI ANGEL</small>
-    <h3>Kai Angel — новая волна</h3>
-    <p>Следи за событиями и новыми материалами.</p>
-  </div>
+        <p>
+            Music. Culture. Underground.
+            Всё о новой музыкальной волне.
+        </p>
+
+        <button class="main-btn" onclick="openPage('news')">
+            EXPLORE →
+        </button>
+    </div>
+
+    <h2 class="section-title">LATEST UPDATES</h2>
+
+    <div class="news-card">
+        <small>9MICE</small>
+        <h3>9mice — музыкальная эволюция</h3>
+        <p>
+            Новости, музыка и визуальный стиль артиста.
+        </p>
+    </div>
+
+    <div class="news-card">
+        <small>KAI ANGEL</small>
+        <h3>Kai Angel — новая волна</h3>
+        <p>
+            Следи за событиями и новыми материалами.
+        </p>
+    </div>
+
 </section>
+
+<!-- NEWS -->
 
 <section id="news" class="page">
-  <h2 class="section-title">NEWS / НОВОСТИ</h2>
 
-  <div class="news-card">
-    <small>VIPERR</small>
-    <h3>Добро пожаловать!</h3>
-    <p>Здесь будут новости музыкальной сцены.</p>
-  </div>
+    <h2 class="section-title">NEWS / НОВОСТИ</h2>
 
-  <div class="news-card">
-    <small>9MICE</small>
-    <h3>Архив 9mice</h3>
-    <p>Релизы, фотографии и интересные факты.</p>
-  </div>
+    <div class="news-card">
+        <small>VIPERR</small>
+        <h3>Добро пожаловать!</h3>
+        <p>
+            Здесь будут новости музыкальной сцены.
+        </p>
+    </div>
 
-  <div class="news-card">
-    <small>KAI ANGEL</small>
-    <h3>Архив Kai Angel</h3>
-    <p>Музыка, образы и совместные проекты.</p>
-  </div>
+    <div class="news-card">
+        <small>9MICE</small>
+        <h3>Архив 9mice</h3>
+        <p>
+            Релизы, фотографии и интересные факты.
+        </p>
+    </div>
+
+    <div class="news-card">
+        <small>KAI ANGEL</small>
+        <h3>Архив Kai Angel</h3>
+        <p>
+            Музыка, образы и совместные проекты.
+        </p>
+    </div>
+
 </section>
+
+<!-- VOTING -->
 
 <section id="vote" class="page">
-  <h2 class="section-title">TRACK VOTING</h2>
-  <div id="tracks"></div>
+
+    <h2 class="section-title">TRACK VOTING</h2>
+
+    <p class="vote-description">
+        Выбери свой любимый трек.
+        Один голос на браузер.
+    </p>
+
+    <div id="tracks"></div>
+
 </section>
+
+<!-- MEMES -->
 
 <section id="memes" class="page">
-  <h2 class="section-title">MEME ZONE</h2>
 
-  <div class="meme">Когда вышел новый сниппет 🥶</div>
-  <div class="meme">VIPERR на повторе</div>
-  <div class="meme">01:00 AM ENERGY</div>
+    <h2 class="section-title">MEME ZONE</h2>
+
+    <div class="meme">
+        <small>MOOD 001</small>
+        Когда вышел новый сниппет 🥶
+    </div>
+
+    <div class="meme">
+        <small>MOOD 002</small>
+        VIPERR на повторе
+    </div>
+
+    <div class="meme">
+        <small>MOOD 003</small>
+        01:00 AM ENERGY
+    </div>
+
 </section>
+
+<div class="footer">
+    VIPERR COMMUNITY / 2026
+</div>
 
 </div>
 
+<!-- BOTTOM NAVIGATION -->
+
 <nav class="tabs">
-  <button class="active" onclick="openPage('home',this)">⌂<br>HOME</button>
-  <button onclick="openPage('news',this)">▤<br>NEWS</button>
-  <button onclick="openPage('vote',this)">♫<br>VOTE</button>
-  <button onclick="openPage('memes',this)">✳<br>MEMES</button>
+    <div class="tab-inner">
+
+        <button class="active" data-page="home" onclick="openPage('home')">
+            <span class="icon">⌂</span>
+            HOME
+        </button>
+
+        <button data-page="news" onclick="openPage('news')">
+            <span class="icon">▤</span>
+            NEWS
+        </button>
+
+        <button data-page="vote" onclick="openPage('vote')">
+            <span class="icon">♫</span>
+            VOTE
+        </button>
+
+        <button data-page="memes" onclick="openPage('memes')">
+            <span class="icon">✳</span>
+            MEMES
+        </button>
+
+    </div>
 </nav>
 
 <script>
+
+/* TELEGRAM */
+
 const tg = window.Telegram?.WebApp;
 
 if (tg) {
-  tg.ready();
-  tg.expand();
-  tg.setHeaderColor('#080808');
-  tg.setBackgroundColor('#080808');
+    tg.ready();
+    tg.expand();
+
+    try {
+        tg.setHeaderColor('#070707');
+        tg.setBackgroundColor('#070707');
+    } catch (error) {
+        console.log('Telegram theme settings unavailable');
+    }
 }
 
-function openPage(id, button) {
-  document.querySelectorAll('.page').forEach(page => {
-    page.classList.remove('active');
-  });
+/* PAGE NAVIGATION */
 
-  document.getElementById(id).classList.add('active');
+function openPage(id) {
 
-  document.querySelectorAll('.tabs button').forEach(btn => {
-    btn.classList.remove('active');
-  });
+    const target = document.getElementById(id);
 
-  if (button) button.classList.add('active');
-  else {
-    document.querySelectorAll('.tabs button')[
-      ['home','news','vote','memes'].indexOf(id)
-    ].classList.add('active');
-  }
+    if (!target) return;
 
-  window.scrollTo(0, 0);
+    document.querySelectorAll('.page').forEach(page => {
+        page.classList.remove('active');
+    });
+
+    target.classList.add('active');
+
+    document.querySelectorAll('.tabs button').forEach(button => {
+        button.classList.toggle(
+            'active',
+            button.dataset.page === id
+        );
+    });
+
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+    });
 }
+
+/* TRACK VOTING */
 
 const songs = [
-  'SwampGod',
-  'Snickers',
-  'Time Greater Than Bitch',
-  'Netu Love',
-  'Asphalt',
-  'Orpheus'
+    'SwampGod',
+    'Snickers',
+    'Time Greater Than Bitch',
+    'Netu Love',
+    'Asphalt',
+    'Orpheus'
 ];
 
-let voted = localStorage.getItem('viperr_voted');
+let voted = null;
+
+try {
+    voted = localStorage.getItem('viperr_voted');
+} catch (error) {
+    console.log('Local storage unavailable');
+}
 
 function renderTracks() {
-  document.getElementById('tracks').innerHTML = songs.map(song => `
-    <div class="track">
-      <span>${song}</span>
-      <button
-        ${voted ? 'disabled' : ''}
-        onclick="vote('${song}')">
-        ${voted === song ? 'VOTED' : 'VOTE'}
-      </button>
-    </div>
-  `).join('');
+
+    const container = document.getElementById('tracks');
+
+    if (!container) return;
+
+    container.innerHTML = songs.map((song, index) => {
+
+        const isVoted = voted === song;
+
+        return `
+            <div class="track">
+
+                <div class="track-info">
+                    <strong>
+                        0${index + 1} / ${song}
+                    </strong>
+
+                    <small>
+                        VIPERR TRACKLIST
+                    </small>
+                </div>
+
+                <button
+                    type="button"
+                    ${voted ? 'disabled' : ''}
+                    data-song="${song}"
+                >
+                    ${isVoted ? 'VOTED ✓' : 'VOTE'}
+                </button>
+
+            </div>
+        `;
+
+    }).join('');
+
+    container.querySelectorAll('button[data-song]').forEach(button => {
+        button.addEventListener('click', () => {
+            vote(button.dataset.song);
+        });
+    });
 }
 
 function vote(song) {
-  if (voted) return;
 
-  voted = song;
-  localStorage.setItem('viperr_voted', song);
-  renderTracks();
+    if (voted) return;
+
+    if (!songs.includes(song)) return;
+
+    voted = song;
+
+    try {
+        localStorage.setItem('viperr_voted', song);
+    } catch (error) {
+        console.log('Could not save vote');
+    }
+
+    renderTracks();
 }
 
 renderTracks();
+
 </script>
 
 </body>
