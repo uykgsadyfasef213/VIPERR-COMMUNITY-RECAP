@@ -1,706 +1,854 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#070707">
-<title>VIPERR 2026</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f7f5">
+  <title>RRslayerr — VIPERR</title>
 
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Oswald:wght@500;600;700&display=swap');
-
-:root {
-    --bg: #070707;
-    --bg2: #101010;
-    --red: #ff002d;
-    --red-light: #ff3658;
-    --panel: #121212;
-    --panel2: #191919;
-    --text: #ffffff;
-    --muted: #888888;
-    --border: #282828;
-}
-
-* {
-    box-sizing: border-box;
-    -webkit-tap-highlight-color: transparent;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    margin: 0;
-    min-height: 100vh;
-    background:
-        radial-gradient(
-            circle at 50% -10%,
-            rgba(255, 0, 45, 0.18),
-            transparent 35%
-        ),
-        linear-gradient(
-            180deg,
-            #090909 0%,
-            #050505 100%
-        );
-    color: var(--text);
-    font-family: 'Inter', sans-serif;
-    padding-bottom: 100px;
-}
-
-button {
-    font-family: inherit;
-    cursor: pointer;
-}
-
-.app {
-    width: 100%;
-    max-width: 650px;
-    margin: auto;
-    padding: 20px 17px;
-}
-
-/* HEADER */
-
-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 25px;
-}
-
-.logo {
-    font-family: 'Oswald', sans-serif;
-    font-size: 28px;
-    font-weight: 700;
-    letter-spacing: 2px;
-}
-
-.logo span {
-    color: var(--red);
-}
-
-.year {
-    color: var(--red-light);
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 2px;
-}
-
-/* HERO */
-
-.hero {
-    position: relative;
-    overflow: hidden;
-    min-height: 300px;
-    padding: 27px;
-    border-radius: 22px;
-    border: 1px solid #302027;
-
-    background:
-        radial-gradient(
-            circle at 85% 20%,
-            rgba(255, 0, 45, 0.28),
-            transparent 42%
-        ),
-        linear-gradient(
-            135deg,
-            #1c1517,
-            #090909 75%
-        );
-
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-}
-
-.hero::after {
-    content: "V";
-    position: absolute;
-    right: -15px;
-    bottom: -95px;
-    font-family: 'Oswald', sans-serif;
-    font-size: 300px;
-    font-weight: 700;
-    color: rgba(255,255,255,0.025);
-    pointer-events: none;
-}
-
-.hero small {
-    color: var(--red-light);
-    font-size: 10px;
-    font-weight: 900;
-    letter-spacing: 3px;
-}
-
-.hero h1 {
-    position: relative;
-    z-index: 1;
-    font-family: 'Oswald', sans-serif;
-    font-size: clamp(65px, 15vw, 85px);
-    line-height: 0.9;
-    margin: 22px 0;
-    font-weight: 700;
-}
-
-.hero h1 span {
-    color: var(--red);
-}
-
-.hero p {
-    position: relative;
-    z-index: 1;
-    max-width: 260px;
-    color: #aaa;
-    font-size: 12px;
-    line-height: 1.7;
-}
-
-.main-btn {
-    position: relative;
-    z-index: 2;
-    width: fit-content;
-    margin-top: 15px;
-    padding: 14px 20px;
-    background: var(--red);
-    color: white;
-    border: none;
-    border-radius: 10px;
-    font-size: 11px;
-    font-weight: 900;
-    letter-spacing: 1px;
-    transition: 0.2s;
-}
-
-.main-btn:active {
-    transform: scale(0.96);
-}
-
-/* SECTIONS */
-
-.section-title {
-    margin: 30px 0 16px;
-    font-family: 'Oswald', sans-serif;
-    font-size: 24px;
-    font-weight: 600;
-    letter-spacing: 1px;
-}
-
-.section-label {
-    color: var(--muted);
-    font-size: 9px;
-    letter-spacing: 2px;
-}
-
-/* NEWS */
-
-.news-card {
-    position: relative;
-    overflow: hidden;
-    margin-bottom: 12px;
-    padding: 18px;
-    background: linear-gradient(135deg, #171717, #101010);
-    border: 1px solid var(--border);
-    border-radius: 15px;
-    transition: 0.2s;
-}
-
-.news-card:active {
-    border-color: var(--red);
-}
-
-.news-card small {
-    color: var(--red-light);
-    font-size: 9px;
-    font-weight: 900;
-    letter-spacing: 2px;
-}
-
-.news-card h3 {
-    margin: 10px 0 7px;
-    font-size: 15px;
-    font-weight: 800;
-}
-
-.news-card p {
-    margin: 0;
-    color: #999;
-    font-size: 11px;
-    line-height: 1.7;
-}
-
-/* PAGES */
-
-.page {
-    display: none;
-    animation: appear 0.25s ease;
-}
-
-.page.active {
-    display: block;
-}
-
-@keyframes appear {
-    from {
-        opacity: 0;
-        transform: translateY(7px);
+  <style>
+    :root {
+      --bg: #f7f7f5;
+      --white: #ffffff;
+      --black: #171717;
+      --gray: #858585;
+      --light-gray: #eaeae7;
+      --red: #e53946;
+      --red-light: #fff0f1;
+      --border: #e9e9e6;
     }
-    to {
-        opacity: 1;
-        transform: translateY(0);
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
-}
 
-/* TRACK VOTING */
+    body {
+      background: var(--bg);
+      color: var(--black);
+      font-family: Arial, Helvetica, sans-serif;
+      min-height: 100vh;
+      padding-bottom: 105px;
+    }
 
-.track {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 15px;
-    margin-bottom: 10px;
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 13px;
-}
+    button {
+      font: inherit;
+      cursor: pointer;
+    }
 
-.track-info {
-    min-width: 0;
-}
-
-.track-info strong {
-    display: block;
-    font-size: 12px;
-    overflow-wrap: anywhere;
-}
-
-.track-info small {
-    display: block;
-    margin-top: 5px;
-    color: var(--muted);
-    font-size: 10px;
-}
-
-.track button {
-    flex-shrink: 0;
-    padding: 10px 13px;
-    background: #35101a;
-    color: var(--red-light);
-    border: 1px solid #57202c;
-    border-radius: 8px;
-    font-size: 10px;
-    font-weight: 900;
-}
-
-.track button:disabled {
-    background: var(--red);
-    color: white;
-    border-color: var(--red);
-}
-
-.vote-description {
-    color: var(--muted);
-    font-size: 11px;
-    line-height: 1.7;
-    margin-bottom: 18px;
-}
-
-/* MEMES */
-
-.meme {
-    position: relative;
-    overflow: hidden;
-    margin-bottom: 12px;
-    padding: 26px 18px;
-    background:
-        radial-gradient(
-            circle at 100% 0%,
-            rgba(255,0,45,0.18),
-            transparent 55%
-        ),
-        #151515;
-    border: 1px solid #392027;
-    border-radius: 16px;
-    font-family: 'Oswald', sans-serif;
-    font-size: 24px;
-    font-weight: 600;
-}
-
-.meme small {
-    display: block;
-    margin-bottom: 12px;
-    color: var(--red-light);
-    font-family: 'Inter', sans-serif;
-    font-size: 9px;
-    letter-spacing: 2px;
-}
-
-/* NAVIGATION */
-
-.tabs {
-    position: fixed;
-    z-index: 10;
-    bottom: 0;
-    left: 0;
-    right: 0;
-
-    background: rgba(12,12,12,0.96);
-    backdrop-filter: blur(15px);
-    -webkit-backdrop-filter: blur(15px);
-
-    border-top: 1px solid var(--border);
-
-    padding: 12px 5px;
-    padding-bottom: calc(12px + env(safe-area-inset-bottom));
-}
-
-.tab-inner {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    max-width: 600px;
-    margin: auto;
-}
-
-.tabs button {
-    padding: 6px 2px;
-    background: transparent;
-    border: none;
-    color: #777;
-    font-size: 9px;
-    font-weight: 800;
-    letter-spacing: 0.5px;
-}
-
-.tabs button .icon {
-    display: block;
-    margin-bottom: 5px;
-    font-size: 19px;
-}
-
-.tabs button.active {
-    color: var(--red);
-}
-
-.tabs button:active {
-    transform: scale(0.94);
-}
-
-/* FOOTER */
-
-.footer {
-    margin-top: 30px;
-    padding: 15px 0;
-    color: #555;
-    font-size: 9px;
-    text-align: center;
-    letter-spacing: 1px;
-}
-
-/* DESKTOP */
-
-@media (min-width: 600px) {
     .app {
-        padding-top: 30px;
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 22px 18px;
+    }
+
+    .top-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+
+    .logo {
+      font-size: 19px;
+      font-weight: 900;
+      letter-spacing: -1px;
+    }
+
+    .logo span {
+      color: var(--red);
+    }
+
+    .top-label {
+      color: var(--gray);
+      font-size: 9px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
     }
 
     .hero {
-        min-height: 340px;
+      background: var(--black);
+      color: white;
+      border-radius: 22px;
+      padding: 25px 22px;
+      min-height: 205px;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 28px;
     }
 
-    .news-card:hover {
-        border-color: #58202d;
+    .hero::after {
+      content: "R";
+      position: absolute;
+      right: -5px;
+      bottom: -65px;
+      font-size: 230px;
+      line-height: 1;
+      font-weight: 900;
+      color: rgba(255,255,255,0.045);
     }
-}
 
-</style>
+    .hero-small {
+      color: #bcbcbc;
+      font-size: 9px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-size: 39px;
+      line-height: 0.98;
+      letter-spacing: -2px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h1 span {
+      color: var(--red);
+    }
+
+    .hero-description {
+      color: #bdbdbd;
+      font-size: 12px;
+      margin-top: 17px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 28px 0 14px;
+    }
+
+    .section-heading h2 {
+      font-size: 19px;
+      letter-spacing: -0.5px;
+    }
+
+    .section-mark {
+      color: var(--gray);
+      font-size: 9px;
+      letter-spacing: 1.5px;
+    }
+
+    .bio-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 17px;
+      padding: 18px;
+      margin-bottom: 12px;
+    }
+
+    .bio-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 11px;
+    }
+
+    .bio-top h3 {
+      font-size: 17px;
+      letter-spacing: -0.5px;
+    }
+
+    .bio-number {
+      color: var(--red);
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .bio-card p {
+      font-size: 13px;
+      line-height: 1.6;
+      color: #666;
+    }
+
+    .bio-tag {
+      display: inline-block;
+      margin-top: 13px;
+      color: var(--gray);
+      font-size: 9px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .info-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 17px;
+      padding: 17px;
+      margin-bottom: 11px;
+    }
+
+    .info-card .date {
+      color: var(--red);
+      font-size: 10px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .info-card h3 {
+      font-size: 16px;
+      margin-bottom: 7px;
+    }
+
+    .info-card p {
+      color: #777;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .watermark {
+      color: #c7c7c3;
+      font-size: 8px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-align: right;
+      margin-top: 13px;
+    }
+
+    .page {
+      display: none;
+      animation: appear 0.2s ease;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(5px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .page-title {
+      font-size: 29px;
+      letter-spacing: -1.5px;
+      margin: 8px 0 7px;
+    }
+
+    .page-subtitle {
+      color: var(--gray);
+      font-size: 12px;
+      line-height: 1.5;
+      margin-bottom: 23px;
+    }
+
+    .track-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 16px;
+      margin-bottom: 10px;
+      transition: 0.2s;
+    }
+
+    .track-card.selected {
+      border: 1px solid var(--red);
+      background: var(--red-light);
+    }
+
+    .track-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .track-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .track-number {
+      width: 35px;
+      height: 35px;
+      background: #f0f0ee;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #777;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .selected .track-number {
+      background: var(--red);
+      color: white;
+    }
+
+    .track-name {
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .track-artist {
+      font-size: 10px;
+      color: var(--gray);
+      margin-top: 4px;
+    }
+
+    .track-check {
+      color: var(--red);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .vote-button {
+      width: 100%;
+      border: none;
+      background: var(--black);
+      color: white;
+      padding: 15px;
+      border-radius: 13px;
+      font-size: 13px;
+      font-weight: 800;
+      margin-top: 15px;
+    }
+
+    .vote-button:disabled {
+      background: #d7d7d3;
+      color: #777;
+      cursor: default;
+    }
+
+    .cancel-button {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: white;
+      color: #777;
+      padding: 13px;
+      border-radius: 13px;
+      font-size: 12px;
+      margin-top: 9px;
+    }
+
+    .vote-status {
+      background: var(--white);
+      border: 1px solid var(--border);
+      padding: 14px;
+      border-radius: 13px;
+      margin-top: 16px;
+      font-size: 12px;
+      line-height: 1.5;
+      color: #666;
+    }
+
+    .vote-status strong {
+      color: var(--black);
+    }
+
+    .meme-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 17px;
+      padding: 17px;
+      margin-bottom: 13px;
+    }
+
+    .meme-placeholder {
+      height: 155px;
+      border-radius: 12px;
+      background: #ededeb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #b0b0ac;
+      font-size: 11px;
+      letter-spacing: 2px;
+      margin-bottom: 14px;
+    }
+
+    .meme-card h3 {
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+
+    .meme-card p {
+      color: #777;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .meme-label {
+      display: inline-block;
+      color: var(--red);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      margin-bottom: 9px;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 10;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(15px);
+      border-top: 1px solid var(--border);
+      padding: 10px 8px calc(10px + env(safe-area-inset-bottom));
+    }
+
+    .nav-inner {
+      max-width: 520px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-around;
+    }
+
+    .nav-button {
+      border: none;
+      background: transparent;
+      color: #999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      min-width: 65px;
+      padding: 5px;
+      font-size: 10px;
+    }
+
+    .nav-icon {
+      font-size: 19px;
+      line-height: 1;
+    }
+
+    .nav-button.active {
+      color: var(--red);
+      font-weight: 800;
+    }
+
+    .footer {
+      color: #b5b5b0;
+      font-size: 8px;
+      letter-spacing: 2px;
+      text-align: center;
+      margin-top: 35px;
+    }
+
+    @media (max-width: 360px) {
+      .hero h1 {
+        font-size: 34px;
+      }
+
+      .app {
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+    }
+  </style>
 </head>
 
 <body>
+  <div class="app">
 
-<div class="app">
+    <div class="top-line">
+      <div class="logo">RR<span>slayerr</span></div>
+      <div class="top-label">VIPERR COMMUNITY</div>
+    </div>
 
-<header>
-    <div class="logo">VIPERR<span>.</span></div>
-    <div class="year">2026 / UNDERGROUND</div>
-</header>
+    <!-- ГЛАВНАЯ -->
+    <section class="page active" id="home">
 
-<!-- HOME -->
+      <div class="hero">
+        <div class="hero-small">музыкальное сообщество</div>
+        <h1>VIPERR<br><span>WORLD.</span></h1>
+        <div class="hero-description">
+          Kai Angel · 9mice · музыка и новости
+        </div>
+      </div>
 
-<section id="home" class="page active">
+      <div class="section-heading">
+        <h2>Об артиcтах</h2>
+        <span class="section-mark">01 / BIO</span>
+      </div>
 
-    <div class="hero">
-        <small>WELCOME TO THE NEW ERA</small>
-
-        <h1>
-            VIPERR<br>
-            <span>2026</span>
-        </h1>
-
+      <div class="bio-card">
+        <div class="bio-top">
+          <h3>Kai Angel</h3>
+          <span class="bio-number">01</span>
+        </div>
         <p>
-            Music. Culture. Underground.
-            Всё о новой музыкальной волне.
+          Kai Angel — российский рэпер, музыкальный продюсер
+          и клипмейкер. Родом из Брянска. До проекта Kai Angel
+          выпускал музыку под именем Zavet. Его творчество
+          сочетает рэп, электронную музыку, альтернативный рок
+          и необычную визуальную эстетику.
         </p>
+        <span class="bio-tag">Музыка · Продюсирование · Визуал</span>
+        <div class="watermark">RRslayerr</div>
+      </div>
 
-        <button class="main-btn" onclick="openPage('news')">
-            EXPLORE →
-        </button>
-    </div>
-
-    <h2 class="section-title">LATEST UPDATES</h2>
-
-    <div class="news-card">
-        <small>9MICE</small>
-        <h3>9mice — музыкальная эволюция</h3>
+      <div class="bio-card">
+        <div class="bio-top">
+          <h3>9mice / Майс</h3>
+          <span class="bio-number">02</span>
+        </div>
         <p>
-            Новости, музыка и визуальный стиль артиста.
+          9mice — рэпер и модель из Владивостока.
+          Стал известен благодаря своему необычному звучанию,
+          яркому стилю и участию в VIPERR. Среди его известных
+          сольных работ — 9mm, ORPHEUS и No Fear.
         </p>
-    </div>
+        <span class="bio-tag">Музыка · Мода · Творчество</span>
+        <div class="watermark">RRslayerr</div>
+      </div>
 
-    <div class="news-card">
-        <small>KAI ANGEL</small>
-        <h3>Kai Angel — новая волна</h3>
+      <div class="section-heading">
+        <h2>Последние события</h2>
+        <span class="section-mark">02 / NEWS</span>
+      </div>
+
+      <div class="info-card">
+        <div class="date">23 ОКТЯБРЯ 2026</div>
+        <h3>Новый релиз 9mice</h3>
         <p>
-            Следи за событиями и новыми материалами.
+          9mice выпустил сингл Smokey Eyes.
+          Это один из его последних сольных релизов.
         </p>
-    </div>
+        <div class="watermark">RRslayerr</div>
+      </div>
 
-</section>
-
-<!-- NEWS -->
-
-<section id="news" class="page">
-
-    <h2 class="section-title">NEWS / НОВОСТИ</h2>
-
-    <div class="news-card">
-        <small>VIPERR</small>
-        <h3>Добро пожаловать!</h3>
+      <div class="info-card">
+        <div class="date">СЕНТЯБРЬ 2026</div>
+        <h3>Новые альбомы Kai Angel</h3>
         <p>
-            Здесь будут новости музыкальной сцены.
+          В сентябре вышли Shh… и Shh! — две новые
+          альбомные работы Kai Angel.
         </p>
-    </div>
+        <div class="watermark">RRslayerr</div>
+      </div>
 
-    <div class="news-card">
-        <small>9MICE</small>
-        <h3>Архив 9mice</h3>
+      <div class="footer">RRSLAYERR · 2026</div>
+    </section>
+
+    <!-- НОВОСТИ -->
+    <section class="page" id="news">
+      <h1 class="page-title">Новости</h1>
+      <p class="page-subtitle">
+        Последние музыкальные события и обновления.
+      </p>
+
+      <div class="info-card">
+        <div class="date">23.10.2026 · 9MICE</div>
+        <h3>Smokey Eyes</h3>
         <p>
-            Релизы, фотографии и интересные факты.
+          Новый сольный сингл 9mice, вышедший в октябре.
         </p>
-    </div>
+        <div class="watermark">RRslayerr</div>
+      </div>
 
-    <div class="news-card">
-        <small>KAI ANGEL</small>
-        <h3>Архив Kai Angel</h3>
+      <div class="info-card">
+        <div class="date">11.09.2026 · KAI ANGEL</div>
+        <h3>Shh!</h3>
         <p>
-            Музыка, образы и совместные проекты.
+          Вторая часть альбомного проекта Kai Angel.
         </p>
-    </div>
+        <div class="watermark">RRslayerr</div>
+      </div>
 
-</section>
+      <div class="info-card">
+        <div class="date">04.09.2026 · KAI ANGEL</div>
+        <h3>Shh…</h3>
+        <p>
+          Новый альбом Kai Angel, открывший сентябрьскую
+          серию релизов артиста.
+        </p>
+        <div class="watermark">RRslayerr</div>
+      </div>
 
-<!-- VOTING -->
+      <div class="info-card">
+        <div class="date">12.06.2026 · 9MICE</div>
+        <h3>No Fear</h3>
+        <p>
+          Сольный трек 9mice с агрессивным звучанием.
+        </p>
+        <div class="watermark">RRslayerr</div>
+      </div>
 
-<section id="vote" class="page">
+      <div class="info-card">
+        <div class="date">10.04.2026 · 9MICE</div>
+        <h3>Jealous</h3>
+        <p>
+          Совместный трек 9mice, Егора Крида,
+          тёмного принца и madk1d.
+        </p>
+        <div class="watermark">RRslayerr</div>
+      </div>
 
-    <h2 class="section-title">TRACK VOTING</h2>
+      <div class="footer">RRSLAYERR · 2026</div>
+    </section>
 
-    <p class="vote-description">
-        Выбери свой любимый трек.
-        Один голос на браузер.
-    </p>
+    <!-- ГОЛОСОВАНИЕ -->
+    <section class="page" id="vote">
+      <h1 class="page-title">Голосование</h1>
+      <p class="page-subtitle">
+        Выбери трек, который нравится больше всего.
+        Голос можно изменить или отменить.
+      </p>
 
-    <div id="tracks"></div>
+      <div id="tracks">
 
-</section>
-
-<!-- MEMES -->
-
-<section id="memes" class="page">
-
-    <h2 class="section-title">MEME ZONE</h2>
-
-    <div class="meme">
-        <small>MOOD 001</small>
-        Когда вышел новый сниппет 🥶
-    </div>
-
-    <div class="meme">
-        <small>MOOD 002</small>
-        VIPERR на повторе
-    </div>
-
-    <div class="meme">
-        <small>MOOD 003</small>
-        01:00 AM ENERGY
-    </div>
-
-</section>
-
-<div class="footer">
-    VIPERR COMMUNITY / 2026
-</div>
-
-</div>
-
-<!-- BOTTOM NAVIGATION -->
-
-<nav class="tabs">
-    <div class="tab-inner">
-
-        <button class="active" data-page="home" onclick="openPage('home')">
-            <span class="icon">⌂</span>
-            HOME
-        </button>
-
-        <button data-page="news" onclick="openPage('news')">
-            <span class="icon">▤</span>
-            NEWS
-        </button>
-
-        <button data-page="vote" onclick="openPage('vote')">
-            <span class="icon">♫</span>
-            VOTE
-        </button>
-
-        <button data-page="memes" onclick="openPage('memes')">
-            <span class="icon">✳</span>
-            MEMES
-        </button>
-
-    </div>
-</nav>
-
-<script>
-
-/* TELEGRAM */
-
-const tg = window.Telegram?.WebApp;
-
-if (tg) {
-    tg.ready();
-    tg.expand();
-
-    try {
-        tg.setHeaderColor('#070707');
-        tg.setBackgroundColor('#070707');
-    } catch (error) {
-        console.log('Telegram theme settings unavailable');
-    }
-}
-
-/* PAGE NAVIGATION */
-
-function openPage(id) {
-
-    const target = document.getElementById(id);
-
-    if (!target) return;
-
-    document.querySelectorAll('.page').forEach(page => {
-        page.classList.remove('active');
-    });
-
-    target.classList.add('active');
-
-    document.querySelectorAll('.tabs button').forEach(button => {
-        button.classList.toggle(
-            'active',
-            button.dataset.page === id
-        );
-    });
-
-    window.scrollTo({
-        top: 0,
-        behavior: 'smooth'
-    });
-}
-
-/* TRACK VOTING */
-
-const songs = [
-    'SwampGod',
-    'Snickers',
-    'Time Greater Than Bitch',
-    'Netu Love',
-    'Asphalt',
-    'Orpheus'
-];
-
-let voted = null;
-
-try {
-    voted = localStorage.getItem('viperr_voted');
-} catch (error) {
-    console.log('Local storage unavailable');
-}
-
-function renderTracks() {
-
-    const container = document.getElementById('tracks');
-
-    if (!container) return;
-
-    container.innerHTML = songs.map((song, index) => {
-
-        const isVoted = voted === song;
-
-        return `
-            <div class="track">
-
-                <div class="track-info">
-                    <strong>
-                        0${index + 1} / ${song}
-                    </strong>
-
-                    <small>
-                        VIPERR TRACKLIST
-                    </small>
-                </div>
-
-                <button
-                    type="button"
-                    ${voted ? 'disabled' : ''}
-                    data-song="${song}"
-                >
-                    ${isVoted ? 'VOTED ✓' : 'VOTE'}
-                </button>
-
+        <div class="track-card" data-track="No Fear">
+          <div class="track-row">
+            <div class="track-info">
+              <div class="track-number">01</div>
+              <div>
+                <div class="track-name">No Fear</div>
+                <div class="track-artist">9mice</div>
+              </div>
             </div>
-        `;
+            <span class="track-check"></span>
+          </div>
+        </div>
 
-    }).join('');
+        <div class="track-card" data-track="Jealous">
+          <div class="track-row">
+            <div class="track-info">
+              <div class="track-number">02</div>
+              <div>
+                <div class="track-name">Jealous</div>
+                <div class="track-artist">9mice · Егор Крид · тёмный принц · madk1d</div>
+              </div>
+            </div>
+            <span class="track-check"></span>
+          </div>
+        </div>
 
-    container.querySelectorAll('button[data-song]').forEach(button => {
-        button.addEventListener('click', () => {
-            vote(button.dataset.song);
-        });
-    });
-}
+        <div class="track-card" data-track="andy warhol">
+          <div class="track-row">
+            <div class="track-info">
+              <div class="track-number">03</div>
+              <div>
+                <div class="track-name">andy warhol</div>
+                <div class="track-artist">Kai Angel</div>
+              </div>
+            </div>
+            <span class="track-check"></span>
+          </div>
+        </div>
 
-function vote(song) {
+      </div>
 
-    if (voted) return;
+      <button class="vote-button" id="voteButton" disabled>
+        Выбери трек
+      </button>
 
-    if (!songs.includes(song)) return;
+      <button class="cancel-button" id="cancelVote" style="display:none">
+        Отменить мой голос
+      </button>
 
-    voted = song;
+      <div class="vote-status" id="voteStatus">
+        <strong>Твой голос ещё не учтён.</strong><br>
+        Нажми на карточку трека, чтобы выбрать его.
+      </div>
 
-    try {
-        localStorage.setItem('viperr_voted', song);
-    } catch (error) {
-        console.log('Could not save vote');
+      <div class="watermark">RRslayerr</div>
+      <div class="footer">RRSLAYERR · 2026</div>
+    </section>
+
+    <!-- МЕМЫ -->
+    <section class="page" id="memes">
+      <h1 class="page-title">Мемы и моменты</h1>
+      <p class="page-subtitle">
+        Избранные моменты из мира VIPERR.
+      </p>
+
+      <div class="meme-card">
+        <div class="meme-placeholder">RRSLAYERR</div>
+        <span class="meme-label">МЕМ · 01</span>
+        <h3>Парт Крида</h3>
+        <p>
+          Момент, связанный с участием Егора Крида
+          в совместном треке Jealous.
+        </p>
+        <div class="watermark">RRslayerr</div>
+      </div>
+
+      <div class="meme-card">
+        <div class="meme-placeholder">MINSK · 2026</div>
+        <span class="meme-label">КОНЦЕРТ · 02</span>
+        <h3>Kai Angel — Минск</h3>
+        <p>
+          26–27 ноября 2026 года. Два концерта Kai Angel
+          во Дворце спорта в Минске.
+        </p>
+        <div class="watermark">RRslayerr</div>
+      </div>
+
+      <div class="footer">RRSLAYERR · 2026</div>
+    </section>
+
+  </div>
+
+  <!-- НИЖНЕЕ МЕНЮ -->
+  <nav class="bottom-nav">
+    <div class="nav-inner">
+
+      <button class="nav-button active" data-page="home">
+        <span class="nav-icon">⌂</span>
+        Главная
+      </button>
+
+      <button class="nav-button" data-page="news">
+        <span class="nav-icon">▤</span>
+        Новости
+      </button>
+
+      <button class="nav-button" data-page="vote">
+        <span class="nav-icon">♡</span>
+        Голосование
+      </button>
+
+      <button class="nav-button" data-page="memes">
+        <span class="nav-icon">▧</span>
+        Мемы
+      </button>
+
+    </div>
+  </nav>
+
+  <script>
+    // Telegram Mini App
+    const tg = window.Telegram?.WebApp;
+
+    if (tg) {
+      tg.ready();
+      tg.expand();
+      tg.setHeaderColor("#f7f7f5");
+      tg.setBackgroundColor("#f7f7f5");
     }
 
-    renderTracks();
-}
+    // Переключение вкладок
+    const pages = document.querySelectorAll(".page");
+    const navButtons = document.querySelectorAll(".nav-button");
 
-renderTracks();
+    function openPage(pageName) {
+      pages.forEach(page => {
+        page.classList.toggle("active", page.id === pageName);
+      });
 
-</script>
+      navButtons.forEach(button => {
+        button.classList.toggle(
+          "active",
+          button.dataset.page === pageName
+        );
+      });
 
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    navButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        openPage(button.dataset.page);
+      });
+    });
+
+    // Голосование
+    const trackCards = document.querySelectorAll(".track-card");
+    const voteButton = document.getElementById("voteButton");
+    const cancelButton = document.getElementById("cancelVote");
+    const voteStatus = document.getElementById("voteStatus");
+
+    const STORAGE_KEY = "rrslayerr_selected_track";
+
+    let selectedTrack = null;
+    let savedTrack = localStorage.getItem(STORAGE_KEY);
+
+    function renderVote() {
+      trackCards.forEach(card => {
+        const trackName = card.dataset.track;
+        const isSelected = trackName === selectedTrack;
+
+        card.classList.toggle("selected", isSelected);
+
+        const check = card.querySelector(".track-check");
+        check.textContent = isSelected ? "ВЫБРАНО ✓" : "";
+      });
+
+      if (selectedTrack) {
+        voteButton.disabled = false;
+        voteButton.textContent = "Сохранить голос";
+        cancelButton.style.display = "block";
+
+        voteStatus.innerHTML =
+          "<strong>Твой выбор: " + selectedTrack +
+          ".</strong><br>Можешь сохранить его, выбрать другой трек или отменить голос.";
+      } else {
+        voteButton.disabled = true;
+        voteButton.textContent = "Выбери трек";
+        cancelButton.style.display = "none";
+
+        voteStatus.innerHTML =
+          "<strong>Твой голос ещё не учтён.</strong><br>Нажми на карточку трека, чтобы выбрать его.";
+      }
+    }
+
+    // Восстанавливаем сохранённый голос
+    const validTracks = ["No Fear", "Jealous", "andy warhol"];
+
+    if (validTracks.includes(savedTrack)) {
+      selectedTrack = savedTrack;
+    }
+
+    renderVote();
+
+    // Выбор трека
+    trackCards.forEach(card => {
+      card.addEventListener("click", () => {
+        selectedTrack = card.dataset.track;
+        renderVote();
+      });
+    });
+
+    // Сохранение или изменение голоса
+    voteButton.addEventListener("click", () => {
+      if (!selectedTrack) return;
+
+      localStorage.setItem(STORAGE_KEY, selectedTrack);
+      savedTrack = selectedTrack;
+
+      voteStatus.innerHTML =
+        "<strong>Голос сохранён: " + selectedTrack +
+        " ✓</strong><br>Ты можешь изменить или отменить его в любое время.";
+
+      renderVote();
+
+      voteStatus.innerHTML =
+        "<strong>Голос сохранён: " + selectedTrack +
+        " ✓</strong><br>Ты можешь изменить или отменить его в любое время.";
+
+      if (tg) tg.HapticFeedback?.notificationOccurred("success");
+    });
+
+    // Отмена голоса
+    cancelButton.addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      selectedTrack = null;
+      savedTrack = null;
+
+      renderVote();
+
+      if (tg) tg.HapticFeedback?.selectionChanged();
+    });
+  </script>
 </body>
 </html>
