@@ -3,19 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f7f7f5">
-  <title>RRslayerr — VIPERR</title>
+  <meta name="theme-color" content="#202226">
+  <title>VIPERR COMMUNITY RECAP</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
   <style>
     :root {
-      --bg: #f7f7f5;
-      --white: #fff;
-      --black: #171717;
-      --gray: #858585;
-      --red: #e53946;
-      --red-light: #fff0f1;
-      --border: #e9e9e6;
+      color-scheme: dark;
+      --bg: #202226;
+      --card: #292c30;
+      --black: #15171a;
+      --white: #f1f2f3;
+      --gray: #a4a8ae;
+      --muted: #c0c3c7;
+      --accent: #e2e4e7;
+      --border: #3a3e43;
+      --soft: #383b40;
     }
 
     * {
@@ -26,15 +29,19 @@
 
     body {
       background: var(--bg);
-      color: var(--black);
+      color: var(--white);
       font-family: Arial, Helvetica, sans-serif;
       min-height: 100vh;
-      padding-bottom: 105px;
+      padding-bottom: 100px;
     }
 
     button {
       font: inherit;
       cursor: pointer;
+    }
+
+    a {
+      -webkit-tap-highlight-color: transparent;
     }
 
     .app {
@@ -48,7 +55,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 30px;
+      margin-bottom: 28px;
     }
 
     .logo {
@@ -58,17 +65,18 @@
     }
 
     .logo span {
-      color: var(--red);
+      color: #bfc3c8;
     }
 
     .top-label {
       color: var(--gray);
       font-size: 9px;
-      letter-spacing: 2px;
+      letter-spacing: 1.5px;
     }
 
     .hero {
-      background: var(--black);
+      background: #111316;
+      border: 1px solid #30343a;
       color: white;
       border-radius: 22px;
       padding: 25px 22px;
@@ -89,7 +97,7 @@
     }
 
     .hero-small {
-      color: #bcbcbc;
+      color: #bcbfc4;
       font-size: 9px;
       letter-spacing: 3px;
       margin-bottom: 22px;
@@ -104,7 +112,7 @@
     }
 
     .hero h1 span {
-      color: var(--red);
+      color: #d5d8dc;
     }
 
     .hero-description {
@@ -132,8 +140,10 @@
       letter-spacing: 1.5px;
     }
 
-    .bio-card, .info-card, .meme-card {
-      background: var(--white);
+    .bio-card,
+    .info-card,
+    .meme-card {
+      background: var(--card);
       border: 1px solid var(--border);
       border-radius: 17px;
       padding: 17px;
@@ -150,14 +160,18 @@
       font-size: 17px;
     }
 
-    .bio-number {
-      color: var(--red);
+    .bio-number,
+    .date,
+    .meme-label {
+      color: #d5d8dc;
       font-size: 10px;
       font-weight: 800;
     }
 
-    .bio-card p, .info-card p, .meme-card p {
-      color: #666;
+    .bio-card p,
+    .info-card p,
+    .meme-card p {
+      color: var(--muted);
       font-size: 12px;
       line-height: 1.6;
     }
@@ -171,19 +185,17 @@
     }
 
     .date {
-      color: var(--red);
-      font-size: 10px;
-      font-weight: 800;
       margin-bottom: 8px;
     }
 
-    .info-card h3, .meme-card h3 {
+    .info-card h3,
+    .meme-card h3 {
       font-size: 16px;
       margin-bottom: 7px;
     }
 
     .watermark {
-      color: #c7c7c3;
+      color: #777d85;
       font-size: 8px;
       letter-spacing: 2px;
       text-align: right;
@@ -223,7 +235,7 @@
       margin-bottom: 23px;
     }
 
-    /* ФОТОГРАФИИ */
+    /* ФОТО */
 
     .main-photo {
       width: 100%;
@@ -243,9 +255,6 @@
 
     .meme-label {
       display: inline-block;
-      color: var(--red);
-      font-size: 9px;
-      font-weight: 800;
       letter-spacing: 1.5px;
       margin-bottom: 9px;
     }
@@ -253,7 +262,7 @@
     /* ГОЛОСОВАНИЕ */
 
     .track-card {
-      background: var(--white);
+      background: var(--card);
       border: 1px solid var(--border);
       border-radius: 15px;
       padding: 16px;
@@ -262,8 +271,8 @@
     }
 
     .track-card.selected {
-      border: 1px solid var(--red);
-      background: var(--red-light);
+      border-color: #bfc3c8;
+      background: #34383d;
     }
 
     .track-row {
@@ -282,20 +291,20 @@
     .track-number {
       width: 35px;
       height: 35px;
-      background: #f0f0ee;
+      background: #3a3e43;
       border-radius: 11px;
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #777;
+      color: #e2e4e7;
       font-size: 12px;
       font-weight: 800;
       flex-shrink: 0;
     }
 
     .selected .track-number {
-      background: var(--red);
-      color: white;
+      background: #e2e4e7;
+      color: #17191c;
     }
 
     .track-name {
@@ -310,7 +319,7 @@
     }
 
     .track-check {
-      color: var(--red);
+      color: #e2e4e7;
       font-size: 11px;
       font-weight: 800;
     }
@@ -318,8 +327,8 @@
     .vote-button {
       width: 100%;
       border: none;
-      background: var(--black);
-      color: white;
+      background: #e2e4e7;
+      color: #17191c;
       padding: 15px;
       border-radius: 13px;
       font-size: 13px;
@@ -328,16 +337,16 @@
     }
 
     .vote-button:disabled {
-      background: #d7d7d3;
-      color: #777;
+      background: #41454b;
+      color: #a7abb1;
       cursor: default;
     }
 
     .cancel-button {
       width: 100%;
-      border: 1px solid var(--border);
-      background: white;
-      color: #777;
+      border: 1px solid #45494f;
+      background: var(--card);
+      color: #d1d4d8;
       padding: 13px;
       border-radius: 13px;
       font-size: 12px;
@@ -345,18 +354,244 @@
     }
 
     .vote-status {
-      background: white;
+      background: var(--card);
       border: 1px solid var(--border);
       padding: 14px;
       border-radius: 13px;
       margin-top: 16px;
       font-size: 12px;
       line-height: 1.5;
-      color: #666;
+      color: var(--muted);
     }
 
     .vote-status strong {
-      color: var(--black);
+      color: var(--white);
+    }
+
+    /* МУЗЫКА */
+
+    .music-filter {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 2px 0 12px;
+      margin-bottom: 5px;
+      scrollbar-width: none;
+    }
+
+    .music-filter::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-button {
+      border: 1px solid #45494f;
+      background: var(--card);
+      color: #c8cbd0;
+      border-radius: 999px;
+      padding: 9px 14px;
+      font-size: 11px;
+      white-space: nowrap;
+    }
+
+    .filter-button.active {
+      background: #e2e4e7;
+      color: #17191c;
+      border-color: #e2e4e7;
+    }
+
+    .music-card {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .music-cover {
+      width: 54px;
+      height: 54px;
+      flex: 0 0 54px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #111316;
+      color: #f1f2f3;
+      font-size: 19px;
+      font-weight: 900;
+    }
+
+    .music-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .music-meta h3 {
+      font-size: 13px;
+      margin-bottom: 5px;
+    }
+
+    .music-meta p {
+      color: var(--gray);
+      font-size: 10px;
+      line-height: 1.4;
+    }
+
+    .music-links {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      align-items: flex-end;
+    }
+
+    .music-link {
+      display: inline-block;
+      background: #3a3e43;
+      color: #f1f2f3;
+      text-decoration: none;
+      font-size: 9px;
+      font-weight: 800;
+      border-radius: 9px;
+      padding: 8px 9px;
+      white-space: nowrap;
+    }
+
+    .music-note {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 13px;
+      padding: 13px;
+      font-size: 11px;
+      line-height: 1.55;
+      margin-top: 15px;
+    }
+
+    /* ВИКТОРИНА */
+
+    .quiz-panel {
+      background: #111316;
+      border: 1px solid #34383d;
+      color: white;
+      border-radius: 19px;
+      padding: 19px;
+      margin-bottom: 13px;
+    }
+
+    .quiz-topline {
+      display: flex;
+      justify-content: space-between;
+      color: #bdbdbd;
+      font-size: 10px;
+      letter-spacing: 1px;
+      margin-bottom: 13px;
+    }
+
+    .quiz-progress {
+      height: 5px;
+      background: #41454b;
+      border-radius: 99px;
+      overflow: hidden;
+      margin-bottom: 19px;
+    }
+
+    .quiz-progress-fill {
+      height: 100%;
+      width: 0;
+      background: #e2e4e7;
+      transition: width .2s ease;
+    }
+
+    .quiz-question {
+      font-size: 19px;
+      line-height: 1.3;
+      margin-bottom: 17px;
+    }
+
+    .quiz-answers {
+      display: grid;
+      gap: 9px;
+    }
+
+    .quiz-answer {
+      width: 100%;
+      text-align: left;
+      border: 1px solid #45494f;
+      background: #292c30;
+      color: white;
+      border-radius: 12px;
+      padding: 13px;
+      font-size: 12px;
+      line-height: 1.4;
+      transition: .15s;
+    }
+
+    .quiz-answer:disabled {
+      cursor: default;
+      opacity: 1;
+    }
+
+    .quiz-answer.correct {
+      border-color: #658d78;
+      background: #263b32;
+    }
+
+    .quiz-answer.wrong {
+      border-color: #9c7379;
+      background: #402d30;
+    }
+
+    .quiz-feedback {
+      min-height: 38px;
+      color: #d2d2d2;
+      font-size: 11px;
+      line-height: 1.5;
+      margin-top: 13px;
+    }
+
+    .quiz-next {
+      width: 100%;
+      border: 0;
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 12px;
+      background: #e2e4e7;
+      color: #17191c;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .quiz-next:disabled {
+      opacity: .45;
+      cursor: default;
+    }
+
+    .quiz-result {
+      text-align: center;
+      padding: 12px 4px 3px;
+    }
+
+    .quiz-score {
+      font-size: 48px;
+      line-height: 1;
+      font-weight: 900;
+      margin: 14px 0 8px;
+    }
+
+    .quiz-result p {
+      color: #c7c7c7;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .quiz-best {
+      color: var(--gray);
+      font-size: 10px;
+      text-align: center;
+      margin: 12px 0 0;
     }
 
     /* НИЖНЕЕ МЕНЮ */
@@ -367,30 +602,32 @@
       left: 0;
       right: 0;
       z-index: 10;
-      background: rgba(255,255,255,.96);
+      background: rgba(28, 30, 34, .97);
       backdrop-filter: blur(15px);
       border-top: 1px solid var(--border);
-      padding: 10px 8px calc(10px + env(safe-area-inset-bottom));
+      padding: 9px 5px calc(9px + env(safe-area-inset-bottom));
     }
 
     .nav-inner {
       max-width: 520px;
       margin: 0 auto;
-      display: flex;
-      justify-content: space-around;
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 2px;
     }
 
     .nav-button {
       border: none;
       background: transparent;
-      color: #999;
+      color: #a4a8ae;
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
       gap: 5px;
-      min-width: 65px;
-      padding: 5px;
-      font-size: 10px;
+      min-width: 0;
+      padding: 5px 1px;
+      font-size: 9px;
     }
 
     .nav-icon {
@@ -399,26 +636,55 @@
     }
 
     .nav-button.active {
-      color: var(--red);
+      color: #f1f2f3;
       font-weight: 800;
     }
 
     .footer {
-      color: #b5b5b0;
+      color: #777d85;
       font-size: 8px;
       letter-spacing: 2px;
       text-align: center;
       margin-top: 35px;
     }
 
-    @media (max-width: 360px) {
+    @media (max-width: 390px) {
+      .app {
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+
       .hero h1 {
         font-size: 34px;
       }
 
-      .app {
-        padding-left: 14px;
-        padding-right: 14px;
+      .nav-button {
+        font-size: 8px;
+      }
+
+      .music-card {
+        gap: 8px;
+        padding: 9px;
+      }
+
+      .music-cover {
+        width: 46px;
+        height: 46px;
+        flex-basis: 46px;
+      }
+
+      .music-link {
+        padding: 7px;
+        font-size: 8px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
       }
     }
   </style>
@@ -428,15 +694,16 @@
 <div class="app">
 
   <div class="top-line">
-    <div class="logo">RR<span>slayerr</span></div>
-    <div class="top-label">VIPERR COMMUNITY</div>
+    <div class="logo">VIPERR<span>RECAP</span></div>
+    <div class="top-label">COMMUNITY</div>
   </div>
 
   <!-- ГЛАВНАЯ -->
+
   <section class="page active" id="home">
 
     <div class="hero">
-      <div class="hero-small">музыкальное сообщество</div>
+      <div class="hero-small">МУЗЫКАЛЬНОЕ СООБЩЕСТВО</div>
       <h1>VIPERR<br><span>WORLD.</span></h1>
       <div class="hero-description">
         Kai Angel · 9mice · музыка и новости
@@ -504,10 +771,11 @@
       <div class="watermark">RRslayerr</div>
     </div>
 
-    <div class="footer">RRSLAYERR · 2026</div>
+    <div class="footer">VIPERR COMMUNITY RECAP · 2026</div>
   </section>
 
   <!-- НОВОСТИ -->
+
   <section class="page" id="news">
     <h1 class="page-title">Новости</h1>
     <p class="page-subtitle">
@@ -549,10 +817,11 @@
       <div class="watermark">RRslayerr</div>
     </div>
 
-    <div class="footer">RRSLAYERR · 2026</div>
+    <div class="footer">VIPERR COMMUNITY RECAP · 2026</div>
   </section>
 
   <!-- ГОЛОСОВАНИЕ -->
+
   <section class="page" id="vote">
     <h1 class="page-title">Голосование</h1>
     <p class="page-subtitle">
@@ -610,16 +879,17 @@
       Отменить мой голос
     </button>
 
-    <div class="vote-status" id="voteStatus">
+    <div class="vote-status" id="voteStatus" aria-live="polite">
       <strong>Твой голос ещё не учтён.</strong><br>
       Нажми на карточку трека, чтобы выбрать его.
     </div>
 
     <div class="watermark">RRslayerr</div>
-    <div class="footer">RRSLAYERR · 2026</div>
+    <div class="footer">VIPERR COMMUNITY RECAP · 2026</div>
   </section>
 
   <!-- МЕМЫ -->
+
   <section class="page" id="memes">
     <h1 class="page-title">Мемы и моменты</h1>
     <p class="page-subtitle">
@@ -653,12 +923,144 @@
       <div class="watermark">RRslayerr</div>
     </div>
 
-    <div class="footer">RRSLAYERR · 2026</div>
+    <div class="footer">VIPERR COMMUNITY RECAP · 2026</div>
+  </section>
+
+  <!-- МУЗЫКА -->
+
+  <section class="page" id="music">
+    <h1 class="page-title">Музыка</h1>
+    <p class="page-subtitle">
+      Треки Kai Angel, 9mice и музыкального объединения VIPERR.
+    </p>
+
+    <div class="music-filter">
+      <button class="filter-button active" data-filter="all">Все</button>
+      <button class="filter-button" data-filter="9mice">9mice</button>
+      <button class="filter-button" data-filter="kai">Kai Angel</button>
+    </div>
+
+    <div id="musicList">
+
+      <article class="music-card" data-artist="9mice">
+        <div class="music-cover">01</div>
+        <div class="music-meta">
+          <h3>No Fear</h3>
+          <p>9mice · Сольный трек</p>
+        </div>
+        <div class="music-links">
+          <a class="music-link"
+             href="https://music.yandex.ru/search?text=9mice%20No%20Fear"
+             target="_blank" rel="noopener noreferrer">Яндекс ↗</a>
+          <a class="music-link"
+             href="https://www.youtube.com/results?search_query=9mice+No+Fear"
+             target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+        </div>
+      </article>
+
+      <article class="music-card" data-artist="9mice">
+        <div class="music-cover">02</div>
+        <div class="music-meta">
+          <h3>Jealous</h3>
+          <p>9mice · Егор Крид · тёмный принц · madk1d</p>
+        </div>
+        <div class="music-links">
+          <a class="music-link"
+             href="https://music.yandex.ru/search?text=9mice%20Jealous"
+             target="_blank" rel="noopener noreferrer">Яндекс ↗</a>
+          <a class="music-link"
+             href="https://www.youtube.com/results?search_query=9mice+Jealous"
+             target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+        </div>
+      </article>
+
+      <article class="music-card" data-artist="kai">
+        <div class="music-cover">03</div>
+        <div class="music-meta">
+          <h3>Limousine Music</h3>
+          <p>Kai Angel · Сольный трек</p>
+        </div>
+        <div class="music-links">
+          <a class="music-link"
+             href="https://music.yandex.ru/search?text=Kai%20Angel%20Limousine%20Music"
+             target="_blank" rel="noopener noreferrer">Яндекс ↗</a>
+          <a class="music-link"
+             href="https://www.youtube.com/results?search_query=Kai+Angel+Limousine+Music"
+             target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+        </div>
+      </article>
+
+      <article class="music-card" data-artist="kai">
+        <div class="music-cover">04</div>
+        <div class="music-meta">
+          <h3>andy warhol</h3>
+          <p>Kai Angel · Сольный трек</p>
+        </div>
+        <div class="music-links">
+          <a class="music-link"
+             href="https://music.yandex.ru/search?text=Kai%20Angel%20andy%20warhol"
+             target="_blank" rel="noopener noreferrer">Яндекс ↗</a>
+          <a class="music-link"
+             href="https://www.youtube.com/results?search_query=Kai+Angel+andy+warhol"
+             target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="music-note">
+      Здесь собраны ссылки для поиска треков на музыкальных площадках.
+      Встроенный аудиоплеер можно добавить отдельно, когда аудиофайлы
+      будут загружены в проект.
+    </div>
+
+    <div class="watermark">RRslayerr</div>
+    <div class="footer">VIPERR COMMUNITY RECAP · 2026</div>
+  </section>
+
+  <!-- ВИКТОРИНА -->
+
+  <section class="page" id="quiz">
+    <h1 class="page-title">Викторина</h1>
+    <p class="page-subtitle">
+      Насколько хорошо ты знаешь Kai Angel, 9mice и VIPERR?
+    </p>
+
+    <div class="quiz-panel">
+      <div class="quiz-topline">
+        <span id="quizCounter">10 ВОПРОСОВ</span>
+        <span id="quizPoints">0 ОЧКОВ</span>
+      </div>
+
+      <div class="quiz-progress">
+        <div class="quiz-progress-fill" id="quizProgress"></div>
+      </div>
+
+      <div id="quizContent">
+        <div class="quiz-result">
+          <div class="hero-small">VIPERR COMMUNITY CHALLENGE</div>
+          <h2 class="quiz-question">Готов проверить свои знания?</h2>
+          <p>
+            10 вопросов о музыке, релизах и артистах.
+            За каждый правильный ответ начисляется 1 балл.
+          </p>
+          <button class="quiz-next" id="quizStart" type="button">
+            Начать викторину
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <p class="quiz-best" id="quizBest"></p>
+
+    <div class="watermark">RRslayerr</div>
+    <div class="footer">VIPERR COMMUNITY RECAP · 2026</div>
   </section>
 
 </div>
 
 <!-- НИЖНЕЕ МЕНЮ -->
+
 <nav class="bottom-nav">
   <div class="nav-inner">
 
@@ -682,21 +1084,33 @@
       Мемы
     </button>
 
+    <button class="nav-button" data-page="music">
+      <span class="nav-icon">♫</span>
+      Музыка
+    </button>
+
+    <button class="nav-button" data-page="quiz">
+      <span class="nav-icon">?</span>
+      Викторина
+    </button>
+
   </div>
 </nav>
 
 <script>
-  // Telegram Mini App
+  // TELEGRAM MINI APP
+
   const tg = window.Telegram?.WebApp;
 
   if (tg) {
     tg.ready();
     tg.expand();
-    tg.setHeaderColor("#f7f7f5");
-    tg.setBackgroundColor("#f7f7f5");
+    tg.setHeaderColor("#202226");
+    tg.setBackgroundColor("#202226");
   }
 
-  // Переключение вкладок
+  // ПЕРЕКЛЮЧЕНИЕ СТРАНИЦ
+
   const pages = document.querySelectorAll(".page");
   const navButtons = document.querySelectorAll(".nav-button");
 
@@ -721,7 +1135,8 @@
     });
   });
 
-  // Голосование
+  // ГОЛОСОВАНИЕ
+
   const trackCards = document.querySelectorAll(".track-card");
   const voteButton = document.getElementById("voteButton");
   const cancelButton = document.getElementById("cancelVote");
@@ -731,10 +1146,14 @@
   const validTracks = ["No Fear", "Jealous", "andy warhol"];
 
   let selectedTrack = null;
-  let savedTrack = localStorage.getItem(STORAGE_KEY);
 
-  if (validTracks.includes(savedTrack)) {
-    selectedTrack = savedTrack;
+  try {
+    const savedTrack = localStorage.getItem(STORAGE_KEY);
+    if (validTracks.includes(savedTrack)) {
+      selectedTrack = savedTrack;
+    }
+  } catch (error) {
+    console.warn("Не удалось прочитать сохранённый голос.");
   }
 
   function renderVote() {
@@ -751,16 +1170,25 @@
       voteButton.textContent = "Сохранить голос";
       cancelButton.style.display = "block";
 
-      voteStatus.innerHTML =
-        "<strong>Твой выбор: " + selectedTrack +
-        ".</strong><br>Можешь сохранить его, выбрать другой трек или отменить голос.";
+      voteStatus.replaceChildren();
+
+      const strong = document.createElement("strong");
+      strong.textContent = "Твой выбор: " + selectedTrack + ".";
+      voteStatus.appendChild(strong);
+      voteStatus.appendChild(document.createElement("br"));
+      voteStatus.append("Можешь сохранить его, выбрать другой трек или отменить голос.");
     } else {
       voteButton.disabled = true;
       voteButton.textContent = "Выбери трек";
       cancelButton.style.display = "none";
 
-      voteStatus.innerHTML =
-        "<strong>Твой голос ещё не учтён.</strong><br>Нажми на карточку трека, чтобы выбрать его.";
+      voteStatus.replaceChildren();
+
+      const strong = document.createElement("strong");
+      strong.textContent = "Твой голос ещё не учтён.";
+      voteStatus.appendChild(strong);
+      voteStatus.appendChild(document.createElement("br"));
+      voteStatus.append("Нажми на карточку трека, чтобы выбрать его.");
     }
   }
 
@@ -776,14 +1204,22 @@
   voteButton.addEventListener("click", () => {
     if (!selectedTrack) return;
 
-    localStorage.setItem(STORAGE_KEY, selectedTrack);
-    savedTrack = selectedTrack;
+    try {
+      localStorage.setItem(STORAGE_KEY, selectedTrack);
+    } catch (error) {
+      voteStatus.textContent = "Не удалось сохранить голос на этом устройстве.";
+      return;
+    }
 
     renderVote();
 
-    voteStatus.innerHTML =
-      "<strong>Голос сохранён: " + selectedTrack +
-      " ✓</strong><br>Ты можешь изменить или отменить его в любое время.";
+    voteStatus.replaceChildren();
+
+    const strong = document.createElement("strong");
+    strong.textContent = "Голос сохранён: " + selectedTrack + " ✓";
+    voteStatus.appendChild(strong);
+    voteStatus.appendChild(document.createElement("br"));
+    voteStatus.append("Ты можешь изменить или отменить его в любое время.");
 
     if (tg) {
       tg.HapticFeedback?.notificationOccurred("success");
@@ -791,16 +1227,359 @@
   });
 
   cancelButton.addEventListener("click", () => {
-    localStorage.removeItem(STORAGE_KEY);
-    selectedTrack = null;
-    savedTrack = null;
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+    } catch (error) {
+      console.warn("Не удалось удалить голос.");
+    }
 
+    selectedTrack = null;
     renderVote();
 
     if (tg) {
       tg.HapticFeedback?.selectionChanged();
     }
   });
+
+  // ФИЛЬТР МУЗЫКИ
+
+  const musicFilterButtons = document.querySelectorAll(".filter-button");
+  const musicCards = document.querySelectorAll(".music-card");
+
+  musicFilterButtons.forEach(button => {
+    button.addEventListener("click", () => {
+      const filter = button.dataset.filter;
+
+      musicFilterButtons.forEach(item => {
+        item.classList.toggle("active", item === button);
+      });
+
+      musicCards.forEach(card => {
+        card.style.display =
+          filter === "all" || card.dataset.artist === filter
+            ? "flex"
+            : "none";
+      });
+    });
+  });
+
+  // ВИКТОРИНА VIPERR COMMUNITY RECAP
+
+  const quizQuestions = [
+    {
+      question: "Из какого города 9mice?",
+      answers: [
+        "Москва",
+        "Владивосток",
+        "Санкт-Петербург",
+        "Минск"
+      ],
+      correct: 1,
+      explanation: "9mice родом из Владивостока."
+    },
+    {
+      question: "Под каким именем Kai Angel выпускал музыку раньше?",
+      answers: [
+        "Zavet",
+        "MAYOT",
+        "OG Buda",
+        "PHARAOH"
+      ],
+      correct: 0,
+      explanation: "До Kai Angel артист выпускал музыку под именем Zavet."
+    },
+    {
+      question: "Кто выпустил совместный EP Heavy Metal?",
+      answers: [
+        "9mice и Егор Крид",
+        "Kai Angel и 9mice",
+        "Kai Angel и Aarne",
+        "9mice и madk1d"
+      ],
+      correct: 1,
+      explanation: "Heavy Metal — совместный EP Kai Angel и 9mice."
+    },
+    {
+      question: "Как называется релиз 9mice 2022 года?",
+      answers: [
+        "POEMI KOSO TAPE",
+        "Heavy Metal 2",
+        "9MM",
+        "Shh!"
+      ],
+      correct: 0,
+      explanation: "POEMI KOSO TAPE — релиз 9mice 2022 года."
+    },
+    {
+      question: "Кто исполняет трек No Fear из нашего каталога?",
+      answers: [
+        "Kai Angel",
+        "Егор Крид",
+        "9mice",
+        "Aarne"
+      ],
+      correct: 2,
+      explanation: "В музыкальном каталоге No Fear указан как сольный трек 9mice."
+    },
+    {
+      question: "Кто исполняет Limousine Music?",
+      answers: [
+        "Kai Angel",
+        "9mice",
+        "madk1d",
+        "Егор Крид"
+      ],
+      correct: 0,
+      explanation: "Limousine Music указан в каталоге как трек Kai Angel."
+    },
+    {
+      question: "Кто участвует в треке Jealous вместе с 9mice?",
+      answers: [
+        "Только Kai Angel",
+        "Егор Крид, тёмный принц и madk1d",
+        "Aarne и Kai Angel",
+        "Только madk1d"
+      ],
+      correct: 1,
+      explanation: "В составе трека Jealous указаны Егор Крид, тёмный принц и madk1d."
+    },
+    {
+      question: "Как называется альбом 9mice?",
+      answers: [
+        "Shh!",
+        "9MM",
+        "Heavy Metal",
+        "POEMI KOSO TAPE"
+      ],
+      correct: 1,
+      explanation: "9MM — альбом 9mice."
+    },
+    {
+      question: "С каким музыкальным объединением связаны Kai Angel и 9mice?",
+      answers: [
+        "PHARAOH",
+        "MELON MUSIC",
+        "VIPERR",
+        "HAUNTED"
+      ],
+      correct: 2,
+      explanation: "Kai Angel и 9mice связаны с музыкальным объединением VIPERR."
+    },
+    {
+      question: "Как называется продолжение совместного EP Heavy Metal?",
+      answers: [
+        "Heavy Metal 2",
+        "Metal Heart",
+        "Heavy 9",
+        "VIPERR 2"
+      ],
+      correct: 0,
+      explanation: "Продолжение релиза называется Heavy Metal 2."
+    }
+  ];
+
+  const quizContent = document.getElementById("quizContent");
+  const quizCounter = document.getElementById("quizCounter");
+  const quizPoints = document.getElementById("quizPoints");
+  const quizProgress = document.getElementById("quizProgress");
+  const quizBest = document.getElementById("quizBest");
+
+  const QUIZ_BEST_KEY = "viperr_recap_quiz_best";
+
+  let quizIndex = 0;
+  let quizScore = 0;
+  let quizAnswered = false;
+
+  function showQuizBest() {
+    let best = 0;
+
+    try {
+      best = Number(localStorage.getItem(QUIZ_BEST_KEY) || 0);
+    } catch (error) {
+      best = 0;
+    }
+
+    quizBest.textContent = best > 0
+      ? "Твой лучший результат: " + best + " / 10"
+      : "Лучший результат появится после прохождения.";
+  }
+
+  function startQuiz() {
+    quizIndex = 0;
+    quizScore = 0;
+    quizAnswered = false;
+    renderQuizQuestion();
+  }
+
+  function renderQuizQuestion() {
+    const item = quizQuestions[quizIndex];
+
+    quizAnswered = false;
+    quizCounter.textContent =
+      "ВОПРОС " + (quizIndex + 1) + " / " + quizQuestions.length;
+    quizPoints.textContent = quizScore + " ОЧКОВ";
+
+    quizProgress.style.width =
+      (quizIndex / quizQuestions.length * 100) + "%";
+
+    quizContent.replaceChildren();
+
+    const question = document.createElement("h2");
+    question.className = "quiz-question";
+    question.textContent = item.question;
+    quizContent.appendChild(question);
+
+    const answers = document.createElement("div");
+    answers.className = "quiz-answers";
+
+    item.answers.forEach((answer, index) => {
+      const button = document.createElement("button");
+
+      button.type = "button";
+      button.className = "quiz-answer";
+      button.textContent =
+        String.fromCharCode(65 + index) + ". " + answer;
+
+      button.addEventListener("click", () => {
+        chooseQuizAnswer(index, answers);
+      });
+
+      answers.appendChild(button);
+    });
+
+    quizContent.appendChild(answers);
+
+    const feedback = document.createElement("div");
+    feedback.className = "quiz-feedback";
+    feedback.id = "quizFeedback";
+    feedback.setAttribute("aria-live", "polite");
+    quizContent.appendChild(feedback);
+
+    const next = document.createElement("button");
+    next.className = "quiz-next";
+    next.id = "quizNext";
+    next.type = "button";
+    next.disabled = true;
+
+    next.textContent =
+      quizIndex === quizQuestions.length - 1
+        ? "Посмотреть результат"
+        : "Следующий вопрос";
+
+    next.addEventListener("click", () => {
+      if (!quizAnswered) return;
+
+      if (quizIndex < quizQuestions.length - 1) {
+        quizIndex++;
+        renderQuizQuestion();
+      } else {
+        finishQuiz();
+      }
+    });
+
+    quizContent.appendChild(next);
+  }
+
+  function chooseQuizAnswer(choice, answers) {
+    if (quizAnswered) return;
+
+    quizAnswered = true;
+
+    const item = quizQuestions[quizIndex];
+    const buttons = answers.querySelectorAll(".quiz-answer");
+
+    buttons.forEach((button, index) => {
+      button.disabled = true;
+
+      if (index === item.correct) {
+        button.classList.add("correct");
+      } else if (index === choice) {
+        button.classList.add("wrong");
+      }
+    });
+
+    const isCorrect = choice === item.correct;
+
+    if (isCorrect) {
+      quizScore++;
+    }
+
+    quizPoints.textContent = quizScore + " ОЧКОВ";
+
+    const feedback = document.getElementById("quizFeedback");
+
+    feedback.textContent =
+      (isCorrect ? "Верно! " : "Не совсем. ") + item.explanation;
+
+    document.getElementById("quizNext").disabled = false;
+
+    if (tg) {
+      tg.HapticFeedback?.selectionChanged();
+    }
+  }
+
+  function finishQuiz() {
+    quizProgress.style.width = "100%";
+    quizCounter.textContent = "ВИКТОРИНА ЗАВЕРШЕНА";
+    quizPoints.textContent = quizScore + " / 10";
+
+    let oldBest = 0;
+
+    try {
+      oldBest = Number(localStorage.getItem(QUIZ_BEST_KEY) || 0);
+
+      if (quizScore > oldBest) {
+        localStorage.setItem(QUIZ_BEST_KEY, String(quizScore));
+      }
+    } catch (error) {
+      console.warn("Не удалось сохранить рекорд.");
+    }
+
+    showQuizBest();
+
+    let message = "Хорошее начало! Можно пройти ещё раз и улучшить результат.";
+
+    if (quizScore === 10) {
+      message = "Идеально! Ты отлично знаешь историю VIPERR.";
+    } else if (quizScore >= 8) {
+      message = "Очень сильный результат. Ты отлично разбираешься в теме!";
+    } else if (quizScore >= 5) {
+      message = "Неплохо! Ещё немного — и будет отличный результат.";
+    }
+
+    quizContent.replaceChildren();
+
+    const result = document.createElement("div");
+    result.className = "quiz-result";
+
+    const title = document.createElement("div");
+    title.className = "hero-small";
+    title.textContent = "ТВОЙ РЕЗУЛЬТАТ";
+
+    const score = document.createElement("div");
+    score.className = "quiz-score";
+    score.textContent = quizScore + "/10";
+
+    const description = document.createElement("p");
+    description.textContent = message;
+
+    const restart = document.createElement("button");
+    restart.className = "quiz-next";
+    restart.type = "button";
+    restart.textContent = "Пройти ещё раз";
+    restart.addEventListener("click", startQuiz);
+
+    result.append(title, score, description, restart);
+    quizContent.appendChild(result);
+
+    if (tg) {
+      tg.HapticFeedback?.notificationOccurred("success");
+    }
+  }
+
+  document.getElementById("quizStart").addEventListener("click", startQuiz);
+
+  showQuizBest();
 </script>
 
 </body>
