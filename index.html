@@ -400,37 +400,21 @@
     }
 
     .music-card {
-      display: flex;
-      align-items: center;
-      gap: 11px;
+      display: block;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 12px;
-      margin-bottom: 10px;
-    }
-
-    .music-cover {
-      width: 54px;
-      height: 54px;
-      flex: 0 0 54px;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #111316;
-      color: #f1f2f3;
-      font-size: 19px;
-      font-weight: 900;
+      margin-bottom: 14px;
+      overflow: hidden;
     }
 
     .music-meta {
-      flex: 1;
-      min-width: 0;
+      margin-bottom: 11px;
     }
 
     .music-meta h3 {
-      font-size: 13px;
+      font-size: 15px;
       margin-bottom: 5px;
     }
 
@@ -440,11 +424,28 @@
       line-height: 1.4;
     }
 
+    .music-player {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      border-radius: 11px;
+      background: #111316;
+    }
+
+    .music-player iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
     .music-links {
       display: flex;
-      flex-direction: column;
-      gap: 6px;
-      align-items: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 11px;
     }
 
     .music-link {
@@ -452,11 +453,10 @@
       background: #3a3e43;
       color: #f1f2f3;
       text-decoration: none;
-      font-size: 9px;
+      font-size: 10px;
       font-weight: 800;
       border-radius: 9px;
-      padding: 8px 9px;
-      white-space: nowrap;
+      padding: 9px 11px;
     }
 
     .music-note {
@@ -661,22 +661,6 @@
       .nav-button {
         font-size: 8px;
       }
-
-      .music-card {
-        gap: 8px;
-        padding: 9px;
-      }
-
-      .music-cover {
-        width: 46px;
-        height: 46px;
-        flex-basis: 46px;
-      }
-
-      .music-link {
-        padding: 7px;
-        font-size: 8px;
-      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -710,11 +694,7 @@
       </div>
     </div>
 
-    <img
-      class="main-photo"
-      src="main-photo.png"
-      alt="Kai Angel и 9mice"
-    >
+    <img class="main-photo" src="main-photo.png" alt="Kai Angel и 9mice">
 
     <div class="watermark">RRslayerr</div>
 
@@ -778,9 +758,7 @@
 
   <section class="page" id="news">
     <h1 class="page-title">Новости</h1>
-    <p class="page-subtitle">
-      Музыкальные события и обновления.
-    </p>
+    <p class="page-subtitle">Музыкальные события и обновления.</p>
 
     <div class="info-card">
       <div class="date">ОКТЯБРЬ 2026 · 9MICE</div>
@@ -871,9 +849,7 @@
 
     </div>
 
-    <button class="vote-button" id="voteButton" disabled>
-      Выбери трек
-    </button>
+    <button class="vote-button" id="voteButton" disabled>Выбери трек</button>
 
     <button class="cancel-button" id="cancelVote" style="display:none">
       Отменить мой голос
@@ -892,16 +868,10 @@
 
   <section class="page" id="memes">
     <h1 class="page-title">Мемы и моменты</h1>
-    <p class="page-subtitle">
-      Избранные моменты из мира VIPERR.
-    </p>
+    <p class="page-subtitle">Избранные моменты из мира VIPERR.</p>
 
     <div class="meme-card">
-      <img
-        class="meme-photo"
-        src="part-kreeda.png"
-        alt="Парт Крида"
-      >
+      <img class="meme-photo" src="part-kreeda.png" alt="Парт Крида">
       <span class="meme-label">МЕМ · 01</span>
       <h3>Парт Крида</h3>
       <p>Момент из мира VIPERR.</p>
@@ -909,11 +879,7 @@
     </div>
 
     <div class="meme-card">
-      <img
-        class="meme-photo"
-        src="kai-minsk.png"
-        alt="Kai Angel на концерте в Минске"
-      >
+      <img class="meme-photo" src="kai-minsk.png" alt="Kai Angel на концерте в Минске">
       <span class="meme-label">КОНЦЕРТ · 02</span>
       <h3>Kai Angel — Минск</h3>
       <p>
@@ -943,75 +909,118 @@
     <div id="musicList">
 
       <article class="music-card" data-artist="9mice">
-        <div class="music-cover">01</div>
         <div class="music-meta">
-          <h3>No Fear</h3>
+          <h3>01. No Fear</h3>
           <p>9mice · Сольный трек</p>
         </div>
+
+        <div class="music-player">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/tkR_mQqGLm0"
+            title="9mice — No Fear"
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen>
+          </iframe>
+        </div>
+
         <div class="music-links">
           <a class="music-link"
              href="https://music.yandex.ru/search?text=9mice%20No%20Fear"
-             target="_blank" rel="noopener noreferrer">Яндекс ↗</a>
+             target="_blank" rel="noopener noreferrer">Яндекс Музыка ↗</a>
           <a class="music-link"
-             href="https://www.youtube.com/results?search_query=9mice+No+Fear"
-             target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+             href="https://www.youtube.com/watch?v=tkR_mQqGLm0"
+             target="_blank" rel="noopener noreferrer">Открыть YouTube ↗</a>
         </div>
       </article>
 
       <article class="music-card" data-artist="9mice">
-        <div class="music-cover">02</div>
         <div class="music-meta">
-          <h3>Jealous</h3>
+          <h3>02. Jealous</h3>
           <p>9mice · Егор Крид · тёмный принц · madk1d</p>
         </div>
+
+        <div class="music-player">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/q4pVTvUOWJA"
+            title="9mice и другие — Jealous"
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen>
+          </iframe>
+        </div>
+
         <div class="music-links">
           <a class="music-link"
              href="https://music.yandex.ru/search?text=9mice%20Jealous"
-             target="_blank" rel="noopener noreferrer">Яндекс ↗</a>
+             target="_blank" rel="noopener noreferrer">Яндекс Музыка ↗</a>
           <a class="music-link"
-             href="https://www.youtube.com/results?search_query=9mice+Jealous"
-             target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+             href="https://www.youtube.com/watch?v=q4pVTvUOWJA"
+             target="_blank" rel="noopener noreferrer">Открыть YouTube ↗</a>
         </div>
       </article>
 
       <article class="music-card" data-artist="kai">
-        <div class="music-cover">03</div>
         <div class="music-meta">
-          <h3>Limousine Music</h3>
+          <h3>03. Limousine Music</h3>
           <p>Kai Angel · Сольный трек</p>
         </div>
+
+        <div class="music-player">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/dE7T2nPP05c"
+            title="Kai Angel — Limousine Music"
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen>
+          </iframe>
+        </div>
+
         <div class="music-links">
           <a class="music-link"
              href="https://music.yandex.ru/search?text=Kai%20Angel%20Limousine%20Music"
-             target="_blank" rel="noopener noreferrer">Яндекс ↗</a>
+             target="_blank" rel="noopener noreferrer">Яндекс Музыка ↗</a>
           <a class="music-link"
-             href="https://www.youtube.com/results?search_query=Kai+Angel+Limousine+Music"
-             target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+             href="https://www.youtube.com/watch?v=dE7T2nPP05c"
+             target="_blank" rel="noopener noreferrer">Открыть YouTube ↗</a>
         </div>
       </article>
 
       <article class="music-card" data-artist="kai">
-        <div class="music-cover">04</div>
         <div class="music-meta">
-          <h3>andy warhol</h3>
+          <h3>04. andy warhol</h3>
           <p>Kai Angel · Сольный трек</p>
         </div>
+
+        <div class="music-player">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/cYIf9_bdx-w"
+            title="Kai Angel — andy warhol"
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen>
+          </iframe>
+        </div>
+
         <div class="music-links">
           <a class="music-link"
              href="https://music.yandex.ru/search?text=Kai%20Angel%20andy%20warhol"
-             target="_blank" rel="noopener noreferrer">Яндекс ↗</a>
+             target="_blank" rel="noopener noreferrer">Яндекс Музыка ↗</a>
           <a class="music-link"
-             href="https://www.youtube.com/results?search_query=Kai+Angel+andy+warhol"
-             target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+             href="https://www.youtube.com/watch?v=cYIf9_bdx-w"
+             target="_blank" rel="noopener noreferrer">Открыть YouTube ↗</a>
         </div>
       </article>
 
     </div>
 
     <div class="music-note">
-      Здесь собраны ссылки для поиска треков на музыкальных площадках.
-      Встроенный аудиоплеер можно добавить отдельно, когда аудиофайлы
-      будут загружены в проект.
+      Встроенные плееры YouTube. Если видео не загружается внутри Telegram,
+      нажми «Открыть YouTube» или воспользуйся Яндекс Музыкой.
     </div>
 
     <div class="watermark">RRslayerr</div>
@@ -1257,7 +1266,7 @@
       musicCards.forEach(card => {
         card.style.display =
           filter === "all" || card.dataset.artist === filter
-            ? "flex"
+            ? "block"
             : "none";
       });
     });
