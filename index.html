@@ -12,13 +12,11 @@
       color-scheme: dark;
       --bg: #202226;
       --card: #292c30;
-      --black: #15171a;
       --white: #f1f2f3;
       --gray: #a4a8ae;
       --muted: #c0c3c7;
-      --accent: #e2e4e7;
       --border: #3a3e43;
-      --soft: #383b40;
+      --accent: #e2e4e7;
     }
 
     * {
@@ -235,9 +233,8 @@
       margin-bottom: 23px;
     }
 
-    /* ФОТО */
-
-    .main-photo {
+    .main-photo,
+    .meme-photo {
       width: 100%;
       display: block;
       border-radius: 17px;
@@ -246,8 +243,6 @@
     }
 
     .meme-photo {
-      width: 100%;
-      display: block;
       border-radius: 12px;
       margin-bottom: 14px;
       height: auto;
@@ -324,7 +319,8 @@
       font-weight: 800;
     }
 
-    .vote-button {
+    .vote-button,
+    .quiz-next {
       width: 100%;
       border: none;
       background: #e2e4e7;
@@ -336,7 +332,8 @@
       margin-top: 15px;
     }
 
-    .vote-button:disabled {
+    .vote-button:disabled,
+    .quiz-next:disabled {
       background: #41454b;
       color: #a7abb1;
       cursor: default;
@@ -553,15 +550,9 @@
     }
 
     .quiz-next {
-      width: 100%;
-      border: 0;
-      border-radius: 12px;
       padding: 14px;
       margin-top: 12px;
-      background: #e2e4e7;
-      color: #17191c;
       font-size: 12px;
-      font-weight: 800;
     }
 
     .quiz-next:disabled {
@@ -1037,7 +1028,7 @@
 
     <div class="quiz-panel">
       <div class="quiz-topline">
-        <span id="quizCounter">10 ВОПРОСОВ</span>
+        <span id="quizCounter">5 ВОПРОСОВ</span>
         <span id="quizPoints">0 ОЧКОВ</span>
       </div>
 
@@ -1050,7 +1041,7 @@
           <div class="hero-small">VIPERR COMMUNITY CHALLENGE</div>
           <h2 class="quiz-question">Готов проверить свои знания?</h2>
           <p>
-            10 вопросов о музыке, релизах и артистах.
+            5 вопросов о Kai Angel, 9mice и VIPERR.
             За каждый правильный ответ начисляется 1 балл.
           </p>
           <button class="quiz-next" id="quizStart" type="button">
@@ -1276,114 +1267,59 @@
 
   const quizQuestions = [
     {
-      question: "Из какого города 9mice?",
+      question: "Когда был создан Telegram-канал Kai Angel?",
       answers: [
-        "Москва",
-        "Владивосток",
-        "Санкт-Петербург",
-        "Минск"
-      ],
-      correct: 1,
-      explanation: "9mice родом из Владивостока."
-    },
-    {
-      question: "Под каким именем Kai Angel выпускал музыку раньше?",
-      answers: [
-        "Zavet",
-        "MAYOT",
-        "OG Buda",
-        "PHARAOH"
+        "4 февраля 2020 года",
+        "15 марта 2021 года",
+        "10 августа 2019 года",
+        "22 декабря 2022 года"
       ],
       correct: 0,
-      explanation: "До Kai Angel артист выпускал музыку под именем Zavet."
+      explanation: "Telegram-канал Kai Angel был создан 4 февраля 2020 года."
     },
     {
-      question: "Кто выпустил совместный EP Heavy Metal?",
+      question: "В каком городе родился Kai Angel?",
       answers: [
-        "9mice и Егор Крид",
-        "Kai Angel и 9mice",
-        "Kai Angel и Aarne",
-        "9mice и madk1d"
+        "В Москве",
+        "В Брянске",
+        "В Санкт-Петербурге",
+        "Во Владивостоке"
       ],
       correct: 1,
-      explanation: "Heavy Metal — совместный EP Kai Angel и 9mice."
+      explanation: "Kai Angel родился в Брянске."
     },
     {
-      question: "Как называется релиз 9mice 2022 года?",
+      question: "Сколько лет 9mice?",
       answers: [
-        "POEMI KOSO TAPE",
-        "Heavy Metal 2",
-        "9MM",
-        "Shh!"
-      ],
-      correct: 0,
-      explanation: "POEMI KOSO TAPE — релиз 9mice 2022 года."
-    },
-    {
-      question: "Кто исполняет трек No Fear из нашего каталога?",
-      answers: [
-        "Kai Angel",
-        "Егор Крид",
-        "9mice",
-        "Aarne"
+        "22 года",
+        "24 года",
+        "26 лет",
+        "28 лет"
       ],
       correct: 2,
-      explanation: "В музыкальном каталоге No Fear указан как сольный трек 9mice."
+      explanation: "Правильный ответ — 26 лет."
     },
     {
-      question: "Кто исполняет Limousine Music?",
+      question: "В каком году ребята записали свой первый фит?",
       answers: [
-        "Kai Angel",
-        "9mice",
-        "madk1d",
-        "Егор Крид"
-      ],
-      correct: 0,
-      explanation: "Limousine Music указан в каталоге как трек Kai Angel."
-    },
-    {
-      question: "Кто участвует в треке Jealous вместе с 9mice?",
-      answers: [
-        "Только Kai Angel",
-        "Егор Крид, тёмный принц и madk1d",
-        "Aarne и Kai Angel",
-        "Только madk1d"
-      ],
-      correct: 1,
-      explanation: "В составе трека Jealous указаны Егор Крид, тёмный принц и madk1d."
-    },
-    {
-      question: "Как называется альбом 9mice?",
-      answers: [
-        "Shh!",
-        "9MM",
-        "Heavy Metal",
-        "POEMI KOSO TAPE"
-      ],
-      correct: 1,
-      explanation: "9MM — альбом 9mice."
-    },
-    {
-      question: "С каким музыкальным объединением связаны Kai Angel и 9mice?",
-      answers: [
-        "PHARAOH",
-        "MELON MUSIC",
-        "VIPERR",
-        "HAUNTED"
+        "В 2020 году",
+        "В 2021 году",
+        "В 2022 году",
+        "В 2023 году"
       ],
       correct: 2,
-      explanation: "Kai Angel и 9mice связаны с музыкальным объединением VIPERR."
+      explanation: "Первый фит ребята записали в 2022 году."
     },
     {
-      question: "Как называется продолжение совместного EP Heavy Metal?",
+      question: "Сколько было бифов в 2023 году?",
       answers: [
-        "Heavy Metal 2",
-        "Metal Heart",
-        "Heavy 9",
-        "VIPERR 2"
+        "Один",
+        "Два",
+        "Три",
+        "Многа"
       ],
-      correct: 0,
-      explanation: "Продолжение релиза называется Heavy Metal 2."
+      correct: 3,
+      explanation: "Многа. Кто в теме, тот поймёт."
     }
   ];
 
@@ -1393,7 +1329,9 @@
   const quizProgress = document.getElementById("quizProgress");
   const quizBest = document.getElementById("quizBest");
 
-  const QUIZ_BEST_KEY = "viperr_recap_quiz_best";
+  // Новое хранилище, чтобы старый рекорд из викторины на 10 вопросов
+  // не отображался как рекорд из пяти вопросов.
+  const QUIZ_BEST_KEY = "viperr_recap_quiz_best_v2";
 
   let quizIndex = 0;
   let quizScore = 0;
@@ -1409,7 +1347,7 @@
     }
 
     quizBest.textContent = best > 0
-      ? "Твой лучший результат: " + best + " / 10"
+      ? "Твой лучший результат: " + best + " / " + quizQuestions.length
       : "Лучший результат появится после прохождения.";
   }
 
@@ -1424,8 +1362,10 @@
     const item = quizQuestions[quizIndex];
 
     quizAnswered = false;
+
     quizCounter.textContent =
       "ВОПРОС " + (quizIndex + 1) + " / " + quizQuestions.length;
+
     quizPoints.textContent = quizScore + " ОЧКОВ";
 
     quizProgress.style.width =
@@ -1530,7 +1470,7 @@
   function finishQuiz() {
     quizProgress.style.width = "100%";
     quizCounter.textContent = "ВИКТОРИНА ЗАВЕРШЕНА";
-    quizPoints.textContent = quizScore + " / 10";
+    quizPoints.textContent = quizScore + " / " + quizQuestions.length;
 
     let oldBest = 0;
 
@@ -1548,11 +1488,11 @@
 
     let message = "Хорошее начало! Можно пройти ещё раз и улучшить результат.";
 
-    if (quizScore === 10) {
+    if (quizScore === quizQuestions.length) {
       message = "Идеально! Ты отлично знаешь историю VIPERR.";
-    } else if (quizScore >= 8) {
+    } else if (quizScore >= 4) {
       message = "Очень сильный результат. Ты отлично разбираешься в теме!";
-    } else if (quizScore >= 5) {
+    } else if (quizScore >= 3) {
       message = "Неплохо! Ещё немного — и будет отличный результат.";
     }
 
@@ -1567,7 +1507,7 @@
 
     const score = document.createElement("div");
     score.className = "quiz-score";
-    score.textContent = quizScore + "/10";
+    score.textContent = quizScore + "/" + quizQuestions.length;
 
     const description = document.createElement("p");
     description.textContent = message;
