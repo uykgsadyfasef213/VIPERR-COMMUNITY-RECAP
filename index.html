@@ -1,1018 +1,339 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+  <title>VIPERR 2026</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
-<title>VIPERR 2026</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=Oswald:wght@500;600;700&display=swap');
 
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
+    * { box-sizing: border-box; }
 
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Oswald:wght@500;600;700&display=swap');
-
-* {
-    box-sizing: border-box;
-    -webkit-tap-highlight-color: transparent;
-}
-
-:root {
-    --bg: #050505;
-    --card: #111111;
-    --card2: #181818;
-    --red: #ff1738;
-    --white: #f4f4f4;
-    --gray: #858585;
-    --line: rgba(255,255,255,.08);
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    margin: 0;
-    min-height: 100vh;
-    overflow-x: hidden;
-    background:
-        radial-gradient(circle at 50% -10%, rgba(255,0,45,.22), transparent 32%),
-        radial-gradient(circle at 0% 55%, rgba(255,0,30,.06), transparent 25%),
-        linear-gradient(180deg,#090909,#030303);
-    color: var(--white);
-    font-family: Inter, sans-serif;
-}
-
-body:before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    opacity: .035;
-    background: repeating-linear-gradient(
-        0deg,
-        rgba(255,255,255,.3) 0px,
-        rgba(255,255,255,.3) 1px,
-        transparent 1px,
-        transparent 4px
-    );
-    z-index: 100;
-}
-
-.app {
-    width: 100%;
-    max-width: 520px;
-    min-height: 100vh;
-    margin: auto;
-    padding-bottom: 105px;
-    position: relative;
-}
-
-header {
-    padding: 27px 20px 18px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.logo {
-    font-family: Oswald, sans-serif;
-    font-size: 28px;
-    font-weight: 700;
-    letter-spacing: -1px;
-}
-
-.logo span {
-    color: var(--red);
-}
-
-.year {
-    color: var(--gray);
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 2px;
-    padding: 7px 10px;
-    border: 1px solid var(--line);
-    border-radius: 4px;
-}
-
-.page {
-    display: none;
-    padding: 0 18px;
-    animation: pageIn .35s ease;
-}
-
-.page.active {
-    display: block;
-}
-
-@keyframes pageIn {
-    from {
-        opacity: 0;
-        transform: translateY(12px);
+    body {
+      margin: 0;
+      background: #080808;
+      color: white;
+      font-family: Inter, sans-serif;
+      padding-bottom: 90px;
     }
-    to {
-        opacity: 1;
-        transform: translateY(0);
+
+    :root {
+      --red: #ff1738;
+      --panel: #151515;
+      --muted: #888;
     }
-}
 
-/* ГЛАВНАЯ */
+    .app {
+      max-width: 600px;
+      margin: auto;
+      padding: 20px 16px;
+    }
 
-.hero {
-    min-height: 430px;
-    position: relative;
-    overflow: hidden;
-    border-radius: 10px;
-    border: 1px solid var(--line);
-    display: flex;
-    align-items: flex-end;
-    padding: 25px;
-    background:
-        linear-gradient(
-            180deg,
-            transparent 15%,
-            rgba(0,0,0,.95) 100%
-        ),
-        radial-gradient(
-            circle at 75% 20%,
-            rgba(255,20,55,.5),
-            transparent 24%
-        ),
-        radial-gradient(
-            circle at 20% 60%,
-            rgba(255,255,255,.06),
-            transparent 25%
-        ),
-        linear-gradient(135deg,#202020,#050505 70%);
-    box-shadow: 0 25px 80px rgba(0,0,0,.4);
-}
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+    }
 
-.hero:before {
-    content: "★ ★ ★ ★ ★";
-    position: absolute;
-    top: 25px;
-    left: 22px;
-    color: rgba(255,23,56,.28);
-    font-size: 14px;
-    letter-spacing: 8px;
-}
+    .logo {
+      font: 700 26px Oswald;
+      letter-spacing: 2px;
+    }
 
-.hero:after {
-    content: "USA";
-    position: absolute;
-    right: -35px;
-    top: 100px;
-    font-family: Oswald, sans-serif;
-    font-size: 110px;
-    font-weight: 700;
-    letter-spacing: -5px;
-    color: rgba(255,255,255,.035);
-    transform: rotate(90deg);
-}
+    .logo span { color: var(--red); }
 
-.hero-content {
-    position: relative;
-    z-index: 2;
-}
-
-.eyebrow {
-    color: var(--red);
-    font-size: 10px;
-    font-weight: 900;
-    letter-spacing: 3px;
-    margin-bottom: 10px;
-}
-
-h1 {
-    margin: 0;
-    font-family: Oswald, sans-serif;
-    font-size: 52px;
-    line-height: .9;
-    text-transform: uppercase;
-}
-
-h1 span {
-    color: var(--red);
-}
-
-.hero-description {
-    max-width: 320px;
-    margin: 17px 0 0;
-    color: #aaa;
-    font-size: 13px;
-    line-height: 1.55;
-}
-
-.usa-elements {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-}
-
-.usa-elements span {
-    position: absolute;
-    color: rgba(255,255,255,.18);
-    font-size: 28px;
-}
-
-.usa-elements .s1 {
-    right: 22px;
-    top: 35px;
-}
-
-.usa-elements .s2 {
-    left: 28px;
-    bottom: 130px;
-}
-
-.usa-elements .s3 {
-    right: 65px;
-    bottom: 80px;
-}
-
-.usa-elements .s4 {
-    left: 50%;
-    top: 35%;
-    color: rgba(255,23,56,.18);
-}
-
-.section-title {
-    margin: 29px 2px 13px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.section-title h2 {
-    margin: 0;
-    font-family: Oswald, sans-serif;
-    font-size: 24px;
-    text-transform: uppercase;
-}
-
-.section-title span {
-    color: var(--gray);
-    font-size: 9px;
-    font-weight: 800;
-    letter-spacing: 1.5px;
-}
-
-.stat-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-}
-
-.stat {
-    padding: 20px;
-    background: rgba(17,17,17,.92);
-    border: 1px solid var(--line);
-    border-radius: 7px;
-}
-
-.stat-number {
-    font-family: Oswald, sans-serif;
-    font-size: 31px;
-}
-
-.stat-label {
-    margin-top: 5px;
-    color: var(--gray);
-    font-size: 9px;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-}
-
-.quote {
-    margin-top: 10px;
-    padding: 20px;
-    border-left: 3px solid var(--red);
-    background: #101010;
-    font-family: Oswald, sans-serif;
-    font-size: 20px;
-    line-height: 1.15;
-    letter-spacing: .5px;
-}
-
-/* ГОЛОСОВАНИЯ */
-
-.vote-menu {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-
-.vote-category {
-    width: 100%;
-    padding: 22px 20px;
-    text-align: left;
-    color: white;
-    background:
-        linear-gradient(135deg,#181818,#090909);
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    cursor: pointer;
-    transition: .25s;
-    position: relative;
-    overflow: hidden;
-}
-
-.vote-category:before {
-    content: "★";
-    position: absolute;
-    right: 18px;
-    top: 14px;
-    color: rgba(255,23,56,.25);
-    font-size: 30px;
-}
-
-.vote-category:hover {
-    border-color: rgba(255,23,56,.5);
-    transform: translateY(-2px);
-}
-
-.vote-category:active {
-    transform: scale(.98);
-}
-
-.vote-number {
-    color: var(--red);
-    font-size: 9px;
-    font-weight: 900;
-    letter-spacing: 2px;
-}
-
-.vote-title {
-    margin-top: 5px;
-    font-family: Oswald, sans-serif;
-    font-size: 28px;
-    text-transform: uppercase;
-}
-
-.vote-subtitle {
-    margin-top: 5px;
-    color: var(--gray);
-    font-size: 10px;
-}
-
-.poll {
-    display: none;
-    animation: pageIn .3s ease;
-}
-
-.poll.active {
-    display: block;
-}
-
-.back {
-    margin-bottom: 15px;
-    padding: 10px 0;
-    background: none;
-    border: none;
-    color: var(--gray);
-    font-size: 11px;
-    cursor: pointer;
-}
-
-.poll-title {
-    margin-bottom: 15px;
-    font-family: Oswald, sans-serif;
-    font-size: 35px;
-    text-transform: uppercase;
-}
-
-.option {
-    margin-bottom: 11px;
-    padding: 17px;
-    background: #111;
-    border: 1px solid var(--line);
-    border-radius: 7px;
-}
-
-.option-name {
-    font-family: Oswald, sans-serif;
-    font-size: 21px;
-    text-transform: uppercase;
-}
-
-.option-description {
-    margin-top: 5px;
-    color: var(--gray);
-    font-size: 10px;
-    line-height: 1.4;
-}
-
-.vote-button {
-    width: 100%;
-    margin-top: 13px;
-    padding: 13px;
-    background: #171717;
-    border: 1px solid rgba(255,255,255,.1);
-    border-radius: 4px;
-    color: white;
-    font-size: 10px;
-    font-weight: 900;
-    letter-spacing: 1.5px;
-    cursor: pointer;
-    transition: .2s;
-}
-
-.vote-button:hover,
-.vote-button.voted {
-    background: var(--red);
-    border-color: var(--red);
-}
-
-.vote-count {
-    margin-top: 8px;
-    color: #666;
-    font-size: 10px;
-    text-align: center;
-}
-
-.vote-count strong {
-    color: white;
-}
-
-/* НИЖНЕЕ МЕНЮ */
-
-.bottom-nav {
-    position: fixed;
-    z-index: 200;
-    left: 50%;
-    bottom: 0;
-    transform: translateX(-50%);
-    width: min(520px,100%);
-    padding: 9px 12px calc(9px + env(safe-area-inset-bottom));
-    background: rgba(7,7,7,.95);
-    backdrop-filter: blur(18px);
-    border-top: 1px solid var(--line);
-    display: grid;
-    grid-template-columns: repeat(2,1fr);
-}
-
-.nav-button {
-    padding: 9px;
-    border: none;
-    background: none;
-    color: #666;
-    cursor: pointer;
-}
-
-.nav-button.active {
-    color: white;
-}
-
-.nav-icon {
-    display: block;
-    margin-bottom: 5px;
-    color: var(--red);
-    font-size: 18px;
-}
-
-.nav-label {
-    font-size: 9px;
-    font-weight: 900;
-    letter-spacing: 1px;
-}
-
-.toast {
-    position: fixed;
-    z-index: 500;
-    left: 50%;
-    bottom: 95px;
-    transform: translate(-50%,20px);
-    opacity: 0;
-    pointer-events: none;
-    padding: 12px 18px;
-    border-radius: 5px;
-    background: #1d1d1d;
-    border: 1px solid var(--line);
-    color: white;
-    font-size: 11px;
-    font-weight: 700;
-    transition: .3s;
-    white-space: nowrap;
-}
-
-.toast.show {
-    opacity: 1;
-    transform: translate(-50%,0);
-}
-
-@media(max-width:380px) {
-    h1 {
-        font-size: 44px;
+    .year {
+      color: var(--red);
+      font-size: 11px;
+      letter-spacing: 2px;
     }
 
     .hero {
-        min-height: 390px;
+      min-height: 290px;
+      padding: 25px;
+      border-radius: 22px;
+      background:
+        radial-gradient(circle at 85% 20%, #79152b, transparent 40%),
+        linear-gradient(135deg, #242424, #090909);
+      border: 1px solid #333;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
     }
-}
-</style>
+
+    .hero small {
+      color: var(--red);
+      letter-spacing: 3px;
+      font-weight: 800;
+    }
+
+    h1 {
+      font: 700 75px/.9 Oswald;
+      margin: 20px 0;
+    }
+
+    h1 span { color: var(--red); }
+
+    .hero p {
+      color: #aaa;
+      font-size: 12px;
+      line-height: 1.7;
+      max-width: 250px;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+    }
+
+    .main-btn {
+      background: var(--red);
+      color: white;
+      border-radius: 10px;
+      padding: 13px 18px;
+      font-weight: 800;
+      margin-top: 15px;
+      width: fit-content;
+    }
+
+    .section-title {
+      font: 600 23px Oswald;
+      margin: 30px 0 15px;
+    }
+
+    .news-card {
+      background: var(--panel);
+      border: 1px solid #292929;
+      border-radius: 15px;
+      padding: 17px;
+      margin-bottom: 12px;
+    }
+
+    .news-card small {
+      color: var(--red);
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
+
+    .news-card h3 {
+      font-size: 15px;
+      margin-bottom: 7px;
+    }
+
+    .news-card p {
+      font-size: 11px;
+      color: #999;
+      line-height: 1.6;
+    }
+
+    .page { display: none; }
+    .page.active { display: block; }
+
+    .track {
+      background: var(--panel);
+      padding: 15px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid #292929;
+    }
+
+    .track button {
+      background: #32101a;
+      color: #ff536b;
+      border-radius: 8px;
+      padding: 9px 13px;
+      font-weight: 800;
+    }
+
+    .track button:disabled {
+      background: var(--red);
+      color: white;
+    }
+
+    .tabs {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #101010;
+      border-top: 1px solid #292929;
+      display: flex;
+      justify-content: space-around;
+      padding: 14px 5px;
+      padding-bottom: calc(14px + env(safe-area-inset-bottom));
+    }
+
+    .tabs button {
+      background: transparent;
+      color: #777;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .tabs button.active { color: var(--red); }
+
+    .meme {
+      background: linear-gradient(135deg, #35101c, #151515);
+      border: 1px solid #48202a;
+      border-radius: 15px;
+      padding: 25px 15px;
+      margin-bottom: 12px;
+      font: 600 23px Oswald;
+    }
+
+  </style>
 </head>
 
 <body>
-
 <div class="app">
 
 <header>
-    <div class="logo">V<span>I</span>PERR</div>
-    <div class="year">20 / 26</div>
+  <div class="logo">VIPERR<span>.</span></div>
+  <div class="year">2026 / UNDERGROUND</div>
 </header>
 
-<!-- ГЛАВНАЯ -->
-
-<main id="home" class="page active">
-
-    <section class="hero">
-
-        <div class="usa-elements">
-            <span class="s1">★</span>
-            <span class="s2">✦</span>
-            <span class="s3">✧</span>
-            <span class="s4">★</span>
-        </div>
-
-        <div class="hero-content">
-
-            <div class="eyebrow">
-                THE COMMUNITY ARCHIVE
-            </div>
-
-            <h1>
-                VIPERR<br>
-                <span>2026</span>
-            </h1>
-
-            <p class="hero-description">
-                Главные моменты года внутри комьюнити.
-                Музыка, мемы, события и люди,
-                которые сделали этот год особенным.
-            </p>
-
-        </div>
-
-    </section>
-
-    <div class="section-title">
-        <h2>Этот год</h2>
-        <span>COMMUNITY</span>
-    </div>
-
-    <div class="stat-grid">
-
-        <div class="stat">
-            <div class="stat-number">2026</div>
-            <div class="stat-label">Наш год</div>
-        </div>
-
-        <div class="stat">
-            <div class="stat-number">03</div>
-            <div class="stat-label">Категории</div>
-        </div>
-
-        <div class="stat">
-            <div class="stat-number">∞</div>
-            <div class="stat-label">Воспоминания</div>
-        </div>
-
-        <div class="stat">
-            <div class="stat-number">VIP</div>
-            <div class="stat-label">Комьюнити</div>
-        </div>
-
-    </div>
-
-    <div class="section-title">
-        <h2>2026</h2>
-    </div>
-
-    <div class="quote">
-        NO LOVE.<br>
-        NO FEAR.<br>
-        JUST VIPERR.
-    </div>
-
-</main>
-
-
-<!-- ГОЛОСОВАНИЯ -->
-
-<main id="votes" class="page">
-
-    <div id="voteMenu">
-
-        <div class="section-title">
-            <h2>Голосования</h2>
-            <span>2026 AWARDS</span>
-        </div>
-
-        <div class="vote-menu">
-
-            <button class="vote-category" onclick="openPoll('meme')">
-                <div class="vote-number">01 / CATEGORY</div>
-                <div class="vote-title">Мемы</div>
-                <div class="vote-subtitle">
-                    Мем года
-                </div>
-            </button>
-
-            <button class="vote-category" onclick="openPoll('track')">
-                <div class="vote-number">02 / CATEGORY</div>
-                <div class="vote-title">Трек</div>
-                <div class="vote-subtitle">
-                    Трек года
-                </div>
-            </button>
-
-            <button class="vote-category" onclick="openPoll('event')">
-                <div class="vote-number">03 / CATEGORY</div>
-                <div class="vote-title">Событие</div>
-                <div class="vote-subtitle">
-                    Событие года
-                </div>
-            </button>
-
-        </div>
-
-    </div>
-
-
-    <!-- МЕМ -->
-
-    <div id="poll-meme" class="poll">
-
-        <button class="back" onclick="backToCategories()">
-            ← НАЗАД К КАТЕГОРИЯМ
-        </button>
-
-        <div class="poll-title">
-            Мем года
-        </div>
-
-        <div class="option">
-
-            <div class="option-name">
-                9MICE — ЭТО ЭЙАЙ
-            </div>
-
-            <div class="option-description">
-                Главный мем VIPERR 2026.
-            </div>
-
-            <button
-                class="vote-button"
-                onclick="vote(this,'meme')">
-                ГОЛОСОВАТЬ
-            </button>
-
-            <div class="vote-count">
-                Голосов: <strong id="count-meme">0</strong>
-            </div>
-
-        </div>
-
-    </div>
-
-
-    <!-- ТРЕК -->
-
-    <div id="poll-track" class="poll">
-
-        <button class="back" onclick="backToCategories()">
-            ← НАЗАД К КАТЕГОРИЯМ
-        </button>
-
-        <div class="poll-title">
-            Трек года
-        </div>
-
-        <div class="option">
-
-            <div class="option-name">
-                9MICE — NO FEAR
-            </div>
-
-            <button
-                class="vote-button"
-                onclick="vote(this,'nofear')">
-                ГОЛОСОВАТЬ
-            </button>
-
-            <div class="vote-count">
-                Голосов: <strong id="count-nofear">0</strong>
-            </div>
-
-        </div>
-
-        <div class="option">
-
-            <div class="option-name">
-                KAI ANGEL — LIMOUSINE MUSIC
-            </div>
-
-            <button
-                class="vote-button"
-                onclick="vote(this,'limousine')">
-                ГОЛОСОВАТЬ
-            </button>
-
-            <div class="vote-count">
-                Голосов: <strong id="count-limousine">0</strong>
-            </div>
-
-        </div>
-
-        <div class="option">
-
-            <div class="option-name">
-                9MICE, К — НЕТ ТЕБЯ
-            </div>
-
-            <button
-                class="vote-button"
-                onclick="vote(this,'nettebya')">
-                ГОЛОСОВАТЬ
-            </button>
-
-            <div class="vote-count">
-                Голосов: <strong id="count-nettebya">0</strong>
-            </div>
-
-        </div>
-
-    </div>
-
-
-    <!-- СОБЫТИЕ -->
-
-    <div id="poll-event" class="poll">
-
-        <button class="back" onclick="backToCategories()">
-            ← НАЗАД К КАТЕГОРИЯМ
-        </button>
-
-        <div class="poll-title">
-            Событие года
-        </div>
-
-        <div class="option">
-
-            <div class="option-name">
-                СТРИМ С ЕГОРОМ КРИДОМ
-            </div>
-
-            <div class="option-description">
-                Стрим с Егором Кридом,
-                madk1d и Тёмным принцем.
-            </div>
-
-            <button
-                class="vote-button"
-                onclick="vote(this,'stream')">
-                ГОЛОСОВАТЬ
-            </button>
-
-            <div class="vote-count">
-                Голосов: <strong id="count-stream">0</strong>
-            </div>
-
-        </div>
-
-        <div class="option">
-
-            <div class="option-name">
-                ВПИСКА С 9MICE
-            </div>
-
-            <div class="option-description">
-                Главное комьюнити-событие года.
-            </div>
-
-            <button
-                class="vote-button"
-                onclick="vote(this,'party')">
-                ГОЛОСОВАТЬ
-            </button>
-
-            <div class="vote-count">
-                Голосов: <strong id="count-party">0</strong>
-            </div>
-
-        </div>
-
-    </div>
-
-</main>
+<section id="home" class="page active">
+  <div class="hero">
+    <small>WELCOME TO THE NEW ERA</small>
+    <h1>VIPERR<br><span>2026</span></h1>
+    <p>Music. Culture. Underground. Всё о новой музыкальной волне.</p>
+    <button class="main-btn" onclick="openPage('news')">
+      EXPLORE →
+    </button>
+  </div>
+
+  <h2 class="section-title">LATEST UPDATES</h2>
+
+  <div class="news-card">
+    <small>9MICE</small>
+    <h3>9mice — музыкальная эволюция</h3>
+    <p>Новости, музыка и визуальный стиль артиста.</p>
+  </div>
+
+  <div class="news-card">
+    <small>KAI ANGEL</small>
+    <h3>Kai Angel — новая волна</h3>
+    <p>Следи за событиями и новыми материалами.</p>
+  </div>
+</section>
+
+<section id="news" class="page">
+  <h2 class="section-title">NEWS / НОВОСТИ</h2>
+
+  <div class="news-card">
+    <small>VIPERR</small>
+    <h3>Добро пожаловать!</h3>
+    <p>Здесь будут новости музыкальной сцены.</p>
+  </div>
+
+  <div class="news-card">
+    <small>9MICE</small>
+    <h3>Архив 9mice</h3>
+    <p>Релизы, фотографии и интересные факты.</p>
+  </div>
+
+  <div class="news-card">
+    <small>KAI ANGEL</small>
+    <h3>Архив Kai Angel</h3>
+    <p>Музыка, образы и совместные проекты.</p>
+  </div>
+</section>
+
+<section id="vote" class="page">
+  <h2 class="section-title">TRACK VOTING</h2>
+  <div id="tracks"></div>
+</section>
+
+<section id="memes" class="page">
+  <h2 class="section-title">MEME ZONE</h2>
+
+  <div class="meme">Когда вышел новый сниппет 🥶</div>
+  <div class="meme">VIPERR на повторе</div>
+  <div class="meme">01:00 AM ENERGY</div>
+</section>
 
 </div>
 
-
-<!-- НИЖНЯЯ НАВИГАЦИЯ -->
-
-<nav class="bottom-nav">
-
-    <button
-        class="nav-button active"
-        onclick="openPage('home',this)">
-
-        <span class="nav-icon">⌂</span>
-        <span class="nav-label">ГЛАВНАЯ</span>
-
-    </button>
-
-    <button
-        class="nav-button"
-        onclick="openPage('votes',this)">
-
-        <span class="nav-icon">★</span>
-        <span class="nav-label">ГОЛОСОВАНИЯ</span>
-
-    </button>
-
+<nav class="tabs">
+  <button class="active" onclick="openPage('home',this)">⌂<br>HOME</button>
+  <button onclick="openPage('news',this)">▤<br>NEWS</button>
+  <button onclick="openPage('vote',this)">♫<br>VOTE</button>
+  <button onclick="openPage('memes',this)">✳<br>MEMES</button>
 </nav>
 
-
-<div id="toast" class="toast">
-    Голос принят
-</div>
-
-
 <script>
-
-/* TELEGRAM */
-
 const tg = window.Telegram?.WebApp;
 
 if (tg) {
-
-    tg.ready();
-    tg.expand();
-
-    try {
-        tg.setHeaderColor("#070707");
-        tg.setBackgroundColor("#070707");
-    } catch(e) {}
-
+  tg.ready();
+  tg.expand();
+  tg.setHeaderColor('#080808');
+  tg.setBackgroundColor('#080808');
 }
 
+function openPage(id, button) {
+  document.querySelectorAll('.page').forEach(page => {
+    page.classList.remove('active');
+  });
 
-/* ПЕРЕКЛЮЧЕНИЕ СТРАНИЦ */
+  document.getElementById(id).classList.add('active');
 
-function openPage(pageId, button) {
+  document.querySelectorAll('.tabs button').forEach(btn => {
+    btn.classList.remove('active');
+  });
 
-    document.querySelectorAll(".page").forEach(page => {
-        page.classList.remove("active");
-    });
+  if (button) button.classList.add('active');
+  else {
+    document.querySelectorAll('.tabs button')[
+      ['home','news','vote','memes'].indexOf(id)
+    ].classList.add('active');
+  }
 
-    document.querySelectorAll(".nav-button").forEach(btn => {
-        btn.classList.remove("active");
-    });
-
-    document.getElementById(pageId).classList.add("active");
-
-    if (button) {
-        button.classList.add("active");
-    }
-
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
-
+  window.scrollTo(0, 0);
 }
 
-
-/* ОТКРЫТИЕ КАТЕГОРИИ */
-
-function openPoll(type) {
-
-    document.getElementById("voteMenu").style.display = "none";
-
-    document.querySelectorAll(".poll").forEach(poll => {
-        poll.classList.remove("active");
-    });
-
-    document.getElementById("poll-" + type).classList.add("active");
-
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
-
-}
-
-
-/* НАЗАД */
-
-function backToCategories() {
-
-    document.querySelectorAll(".poll").forEach(poll => {
-        poll.classList.remove("active");
-    });
-
-    document.getElementById("voteMenu").style.display = "block";
-
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
-
-}
-
-
-/* ГОЛОСОВАНИЕ */
-
-const voteKeys = [
-    "meme",
-    "nofear",
-    "limousine",
-    "nettebya",
-    "stream",
-    "party"
+const songs = [
+  'SwampGod',
+  'Snickers',
+  'Time Greater Than Bitch',
+  'Netu Love',
+  'Asphalt',
+  'Orpheus'
 ];
 
-voteKeys.forEach(key => {
+let voted = localStorage.getItem('viperr_voted');
 
-    const count = Number(
-        localStorage.getItem("viperr_count_" + key) || 0
-    );
-
-    const element = document.getElementById("count-" + key);
-
-    if (element) {
-        element.textContent = count;
-    }
-
-});
-
-
-function vote(button,key) {
-
-    const voted = localStorage.getItem(
-        "viperr_user_voted_" + key
-    );
-
-    if (voted === "true") {
-
-        showToast("Вы уже голосовали");
-
-        return;
-    }
-
-    let count = Number(
-        localStorage.getItem("viperr_count_" + key) || 0
-    );
-
-    count++;
-
-    localStorage.setItem(
-        "viperr_count_" + key,
-        count
-    );
-
-    localStorage.setItem(
-        "viperr_user_voted_" + key,
-        "true"
-    );
-
-    const counter = document.getElementById(
-        "count-" + key
-    );
-
-    if (counter) {
-        counter.textContent = count;
-    }
-
-    button.textContent = "✓ ГОЛОС ПРИНЯТ";
-    button.classList.add("voted");
-
-    showToast("Голос принят");
-
-    if (tg && tg.HapticFeedback) {
-        tg.HapticFeedback.impactOccurred("medium");
-    }
-
+function renderTracks() {
+  document.getElementById('tracks').innerHTML = songs.map(song => `
+    <div class="track">
+      <span>${song}</span>
+      <button
+        ${voted ? 'disabled' : ''}
+        onclick="vote('${song}')">
+        ${voted === song ? 'VOTED' : 'VOTE'}
+      </button>
+    </div>
+  `).join('');
 }
 
+function vote(song) {
+  if (voted) return;
 
-/* УВЕДОМЛЕНИЕ */
-
-function showToast(text) {
-
-    const toast = document.getElementById("toast");
-
-    toast.textContent = text;
-
-    toast.classList.add("show");
-
-    setTimeout(() => {
-        toast.classList.remove("show");
-    },2200);
-
+  voted = song;
+  localStorage.setItem('viperr_voted', song);
+  renderTracks();
 }
 
+renderTracks();
 </script>
 
 </body>
