@@ -3,692 +3,123 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#202226">
-  <title>VIPERR COMMUNITY RECAP</title>
+  <meta name="theme-color" content="#000000">
+    <title>VIPERR COMMUNITY RECAP</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
   <style>
     :root {
       color-scheme: dark;
-      --bg: #202226;
-      --card: #292c30;
-      --white: #f1f2f3;
-      --gray: #a4a8ae;
-      --muted: #c0c3c7;
-      --border: #3a3e43;
-      --accent: #e2e4e7;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      background: var(--bg);
-      color: var(--white);
-      font-family: Arial, Helvetica, sans-serif;
-      min-height: 100vh;
-      min-height: 100dvh;
-      padding-bottom: 100px;
-    }
-
-    button {
-      font: inherit;
-      cursor: pointer;
-    }
-
-    a {
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .app {
-      width: 100%;
-      max-width: 520px;
-      margin: 0 auto;
-      padding: 22px 18px;
-    }
-
-    .top-line {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 28px;
-    }
-
-    .logo {
-      font-size: 19px;
-      font-weight: 900;
-      letter-spacing: -1px;
-    }
-
-    .logo span {
-      color: #bfc3c8;
-    }
-
-    .top-label {
-      color: var(--gray);
-      font-size: 11px;
-      letter-spacing: 1.5px;
-    }
-
-    .hero {
-      background: #111316;
-      border: 1px solid #30343a;
-      color: white;
-      border-radius: 22px;
-      padding: 25px 22px;
-      min-height: 205px;
-      position: relative;
-      overflow: hidden;
-      margin-bottom: 16px;
-    }
-
-    .hero::after {
-      content: "R";
-      position: absolute;
-      right: -5px;
-      bottom: -65px;
-      font-size: 230px;
-      font-weight: 900;
-      color: rgba(255,255,255,0.045);
-    }
-
-    .hero-small {
-      color: #bcbfc4;
-      font-size: 11px;
-      letter-spacing: 3px;
-      margin-bottom: 22px;
-    }
-
-    .hero h1 {
-      font-size: 39px;
-      line-height: .98;
-      letter-spacing: -2px;
-      position: relative;
-      z-index: 1;
-    }
-
-    .hero h1 span {
-      color: #d5d8dc;
-    }
-
-    .hero-description {
-      color: #bdbdbd;
-      font-size: 13px;
-      margin-top: 17px;
-      position: relative;
-      z-index: 1;
-    }
-
-    .section-heading {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin: 28px 0 14px;
-    }
-
-    .section-heading h2 {
-      font-size: 19px;
-    }
-
-    .section-mark {
-      color: var(--gray);
-      font-size: 11px;
-      letter-spacing: 1.5px;
-    }
-
-    .bio-card,
-    .info-card,
-    .meme-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 17px;
-      padding: 17px;
-      margin-bottom: 12px;
-    }
-
-    .bio-top {
-      display: flex;
-      justify-content: space-between;
-      margin-bottom: 11px;
-    }
-
-    .bio-top h3 {
-      font-size: 17px;
-    }
-
-    .bio-number,
-    .date,
-    .meme-label {
-      color: #d5d8dc;
-      font-size: 12px;
-      font-weight: 800;
-    }
-
-    .bio-card p,
-    .info-card p,
-    .meme-card p {
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.6;
-    }
-
-    .bio-tag {
-      display: inline-block;
-      margin-top: 13px;
-      color: var(--gray);
-      font-size: 11px;
-      letter-spacing: 1.5px;
-    }
-
-    .date {
-      margin-bottom: 8px;
-    }
-
-    .info-card h3,
-    .meme-card h3 {
-      font-size: 16px;
-      margin-bottom: 7px;
-    }
-
-    .watermark {
-      color: #9097a0;
-      font-size: 11px;
-      letter-spacing: 2px;
-      text-align: right;
-      margin-top: 13px;
-    }
-
-    .page {
-      display: none;
-      animation: appear .2s ease;
-    }
-
-    .page.active {
-      display: block;
-    }
-
-    @keyframes appear {
-      from {
-        opacity: 0;
-        transform: translateY(5px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .page-title {
-      font-size: 29px;
-      letter-spacing: -1.5px;
-      margin: 8px 0 7px;
-    }
-
-    .page-subtitle {
-      color: var(--gray);
-      font-size: 13px;
-      line-height: 1.5;
-      margin-bottom: 23px;
-    }
-
-    .main-photo,
-    .meme-photo {
-      width: 100%;
-      display: block;
-      border-radius: 17px;
-      margin-bottom: 12px;
-      object-fit: cover;
-    }
-
-    .meme-photo {
-      border-radius: 12px;
-      margin-bottom: 14px;
-      height: auto;
-    }
-
-    .meme-label {
-      display: inline-block;
-      letter-spacing: 1.5px;
-      margin-bottom: 9px;
-    }
-
-    /* ГОЛОСОВАНИЕ */
-
-    .track-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 15px;
-      padding: 16px;
-      margin-bottom: 10px;
-      transition: .2s;
-    }
-
-    .track-card.selected {
-      border-color: #bfc3c8;
-      background: #34383d;
-    }
-
-    .track-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .track-info {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .track-number {
-      width: 35px;
-      height: 35px;
-      background: #3a3e43;
-      border-radius: 11px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #e2e4e7;
-      font-size: 13px;
-      font-weight: 800;
-      flex-shrink: 0;
-    }
-
-    .selected .track-number {
-      background: #e2e4e7;
-      color: #17191c;
-    }
-
-    .track-name {
-      font-size: 15px;
-      font-weight: 800;
-    }
-
-    .track-artist {
-      font-size: 12px;
-      color: var(--gray);
-      margin-top: 4px;
-    }
-
-    .track-check {
-      color: #e2e4e7;
-      font-size: 12px;
-      font-weight: 800;
-    }
-
-    .vote-button,
-    .quiz-next {
-      width: 100%;
-      border: none;
-      background: #e2e4e7;
-      color: #17191c;
-      padding: 15px;
-      border-radius: 13px;
-      font-size: 13px;
-      font-weight: 800;
-      margin-top: 15px;
-    }
-
-    .vote-button:disabled,
-    .quiz-next:disabled {
-      background: #41454b;
-      color: #a7abb1;
-      cursor: default;
-    }
-
-    .cancel-button {
-      width: 100%;
-      border: 1px solid #45494f;
-      background: var(--card);
-      color: #d1d4d8;
-      padding: 13px;
-      border-radius: 13px;
-      font-size: 13px;
-      margin-top: 9px;
-    }
-
-    .vote-status {
-      background: var(--card);
-      border: 1px solid var(--border);
-      padding: 14px;
-      border-radius: 13px;
-      margin-top: 16px;
-      font-size: 13px;
-      line-height: 1.5;
-      color: var(--muted);
-    }
-
-    .vote-status strong {
-      color: var(--white);
-    }
-
-    /* МУЗЫКА */
-
-    .music-filter {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding: 2px 0 12px;
-      margin-bottom: 5px;
-      scrollbar-width: none;
-    }
-
-    .music-filter::-webkit-scrollbar {
-      display: none;
-    }
-
-    .filter-button {
-      border: 1px solid #45494f;
-      background: var(--card);
-      color: #c8cbd0;
-      border-radius: 999px;
-      padding: 9px 14px;
-      font-size: 12px;
-      white-space: nowrap;
-    }
-
-    .filter-button.active {
-      background: #e2e4e7;
-      color: #17191c;
-      border-color: #e2e4e7;
-    }
-
-    .music-card {
-      display: block;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 12px;
-      margin-bottom: 14px;
-      overflow: hidden;
-    }
-
-    .music-meta {
-      margin-bottom: 11px;
-    }
-
-    .music-meta h3 {
-      font-size: 15px;
-      margin-bottom: 5px;
-    }
-
-    .music-meta p {
-      color: var(--gray);
-      font-size: 12px;
-      line-height: 1.4;
-    }
-
-    .music-player {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      overflow: hidden;
-      border-radius: 11px;
-      background: #111316;
-    }
-
-    .music-player iframe {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
-
-    .music-links {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 11px;
-    }
-
-    .music-link {
-      display: inline-block;
-      background: #3a3e43;
-      color: #f1f2f3;
-      text-decoration: none;
-      font-size: 12px;
-      font-weight: 800;
-      border-radius: 9px;
-      padding: 9px 11px;
-    }
-
-    .music-note {
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      border-radius: 13px;
-      padding: 13px;
-      font-size: 12px;
-      line-height: 1.55;
-      margin-top: 15px;
-    }
-
-    /* ВИКТОРИНА */
-
-    .quiz-panel {
-      background: #111316;
-      border: 1px solid #34383d;
-      color: white;
-      border-radius: 19px;
-      padding: 19px;
-      margin-bottom: 13px;
-    }
-
-    .quiz-topline {
-      display: flex;
-      justify-content: space-between;
-      color: #bdbdbd;
-      font-size: 12px;
-      letter-spacing: 1px;
-      margin-bottom: 13px;
-    }
-
-    .quiz-progress {
-      height: 5px;
-      background: #41454b;
-      border-radius: 99px;
-      overflow: hidden;
-      margin-bottom: 19px;
-    }
-
-    .quiz-progress-fill {
-      height: 100%;
-      width: 0;
-      background: #e2e4e7;
-      transition: width .2s ease;
-    }
-
-    .quiz-question {
-      font-size: 19px;
-      line-height: 1.3;
-      margin-bottom: 17px;
-    }
-
-    .quiz-answers {
-      display: grid;
-      gap: 9px;
-    }
-
-    .quiz-answer {
-      width: 100%;
-      text-align: left;
-      border: 1px solid #45494f;
-      background: #292c30;
-      color: white;
-      border-radius: 12px;
-      padding: 13px;
-      font-size: 13px;
-      line-height: 1.4;
-      transition: .15s;
-    }
-
-    .quiz-answer:disabled {
-      cursor: default;
-      opacity: 1;
-    }
-
-    .quiz-answer.correct {
-      border-color: #658d78;
-      background: #263b32;
-    }
-
-    .quiz-answer.wrong {
-      border-color: #9c7379;
-      background: #402d30;
-    }
-
-    .quiz-feedback {
-      min-height: 38px;
-      color: #d2d2d2;
-      font-size: 12px;
-      line-height: 1.5;
-      margin-top: 13px;
-    }
-
-    .quiz-next {
-      padding: 14px;
-      margin-top: 12px;
-      font-size: 13px;
-    }
-
-    .quiz-next:disabled {
-      opacity: .45;
-      cursor: default;
-    }
-
-    .quiz-result {
-      text-align: center;
-      padding: 12px 4px 3px;
-    }
-
-    .quiz-score {
-      font-size: 48px;
-      line-height: 1;
-      font-weight: 900;
-      margin: 14px 0 8px;
-    }
-
-    .quiz-result p {
-      color: #c7c7c7;
-      font-size: 13px;
-      line-height: 1.6;
-    }
-
-    .quiz-best {
-      color: var(--gray);
-      font-size: 12px;
-      text-align: center;
-      margin: 12px 0 0;
-    }
-
-    /* НИЖНЕЕ МЕНЮ */
-
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      z-index: 10;
-      background: rgba(28, 30, 34, .97);
-      backdrop-filter: blur(15px);
-      border-top: 1px solid var(--border);
-      padding: 9px 5px calc(9px + env(safe-area-inset-bottom));
-    }
-
-    .nav-inner {
-      max-width: 520px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: 2px;
-    }
-
-    .nav-button {
-      border: none;
-      background: transparent;
-      color: #a4a8ae;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      min-width: 0;
-      padding: 5px 1px;
-      font-size: 10px;
-    }
-
-    .nav-icon {
-      font-size: 19px;
-      line-height: 1;
-    }
-
-    .nav-button.active {
-      color: #f1f2f3;
-      font-weight: 800;
-    }
-
-    .footer {
-      color: #9097a0;
-      font-size: 11px;
-      letter-spacing: 2px;
-      text-align: center;
-      margin-top: 35px;
-    }
-
-    .more-link {
-      width: 100%;
-      border: 1px solid #45494f;
-      background: var(--card);
-      color: #d1d4d8;
-      padding: 13px;
-      border-radius: 13px;
-      font-size: 13px;
-      margin-top: 4px;
-    }
-
-    .track-card {
-      cursor: pointer;
-    }
-
-    .main-photo,
-    .meme-photo {
-      background: var(--card);
-      min-height: 160px;
-    }
-
-    :focus-visible {
-      outline: 2px solid #e2e4e7;
-      outline-offset: 2px;
-    }
-
-    @media (max-width: 390px) {
-      .app {
-        padding-left: 14px;
-        padding-right: 14px;
-      }
-
-      .hero h1 {
-        font-size: 34px;
-      }
-
-      .nav-button {
-        font-size: 10px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
-        animation-duration: .01ms !important;
-        transition-duration: .01ms !important;
-      }
-    }
+      --bg: #000;
+      --card: #0f0f11;
+      --line: #26262b;
+      --text: #f4f4f5;
+      --mute: #b4b4bc;
+      --dim: #8a8a93;
+      --sans: -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: var(--sans); min-height: 100vh; min-height: 100dvh; padding-bottom: 96px; }
+    button { font: inherit; cursor: pointer; }
+    a { -webkit-tap-highlight-color: transparent; }
+    :focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+    .app { width: 100%; max-width: 520px; margin: 0 auto; padding: 22px 18px; }
+
+    .top-line { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+    .logo { font-size: 20px; font-weight: 900; letter-spacing: -.5px; }
+    .logo span { color: var(--dim); margin-left: 5px; font-weight: 600; }
+    .top-label { color: var(--dim); font-size: 12px; }
+
+    .hero { position: relative; overflow: hidden; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 26px 20px 24px; margin-bottom: 16px; }
+    .hero::after { content: "R"; position: absolute; right: -6px; bottom: -78px; font-size: 250px; font-weight: 900; color: rgba(255,255,255,.04); }
+    .hero-small { color: var(--dim); font-size: 13px; margin-bottom: 18px; }
+    .hero h1 { position: relative; z-index: 1; font-size: clamp(34px, 13vw, 64px); line-height: .9; font-weight: 900; letter-spacing: -2px; }
+    .hero h1 span { color: transparent; -webkit-text-stroke: 1.5px #fff; }
+    .hero-description { position: relative; z-index: 1; color: var(--mute); font-size: 14px; margin-top: 18px; }
+
+    .main-photo, .meme-photo { width: 100%; display: block; object-fit: cover; background: var(--card); min-height: 160px; border-radius: 10px; margin-bottom: 12px; filter: grayscale(.85) contrast(1.05); }
+    .meme-photo { height: auto; }
+    .watermark { color: #5c5c64; font-size: 12px; text-align: right; margin-top: 10px; }
+
+    .section-heading { margin: 30px 0 14px; }
+    .section-heading h2 { font-size: 22px; font-weight: 800; letter-spacing: -.5px; }
+    .section-mark, .bio-number { display: none; }
+    .page-title { font-size: 34px; font-weight: 900; letter-spacing: -1.5px; margin: 6px 0 8px; }
+    .page-subtitle { color: var(--dim); font-size: 14px; line-height: 1.5; margin-bottom: 20px; }
+    .back-link { background: none; border: none; color: var(--dim); font-size: 14px; padding: 4px 0 10px; }
+
+    .bio-card, .info-card, .meme-card, .music-card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin-bottom: 12px; }
+    .bio-card h3, .info-card h3, .meme-card h3, .music-meta h3 { font-size: 18px; font-weight: 800; letter-spacing: -.3px; margin-bottom: 7px; }
+    .bio-card p, .info-card p, .meme-card p { color: var(--mute); font-size: 14px; line-height: 1.6; }
+    .bio-tag { display: inline-block; margin-top: 12px; color: var(--dim); font-size: 12px; }
+    .date, .meme-label { display: inline-block; color: var(--dim); font-size: 12px; margin-bottom: 8px; }
+
+    .page { display: none; }
+    .page.active { display: block; }
+
+    .poll-title { font-size: 18px; font-weight: 800; margin: 2px 0 12px; }
+    .track-card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin-bottom: 8px; cursor: pointer; }
+    .track-card.selected { background: #fff; border-color: #fff; color: #000; }
+    .track-row, .track-info { display: flex; align-items: center; gap: 12px; }
+    .track-row { justify-content: space-between; }
+    .track-number { width: 30px; flex-shrink: 0; color: var(--dim); font-size: 13px; font-weight: 700; }
+    .selected .track-number { color: #444; }
+    .track-name { font-size: 15px; font-weight: 700; line-height: 1.25; }
+    .track-artist { font-size: 12px; color: var(--dim); margin-top: 3px; }
+    .selected .track-artist { color: #444; }
+    .track-check { font-size: 12px; font-weight: 800; white-space: nowrap; }
+
+    .track-actions { display: flex; align-items: center; gap: 10px; }
+    .play-btn { width: 36px; height: 36px; flex-shrink: 0; border-radius: 50%; border: 1px solid var(--dim); background: transparent; color: inherit; font-size: 13px; }
+    .track-player { position: relative; aspect-ratio: 16 / 9; margin-top: 10px; border-radius: 8px; overflow: hidden; background: #000; }
+    .track-player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .vote-button, .quiz-next { width: 100%; border: none; background: #fff; color: #000; padding: 15px; border-radius: 10px; font-size: 15px; font-weight: 800; margin-top: 14px; }
+    .vote-button:disabled, .quiz-next:disabled { background: #26262b; color: var(--dim); cursor: default; }
+    .cancel-button { width: 100%; border: 1px solid var(--line); background: transparent; color: var(--mute); padding: 13px; border-radius: 10px; font-size: 14px; margin-top: 8px; }
+    .vote-status, .vote-results { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px; margin-top: 14px; font-size: 14px; line-height: 1.5; color: var(--mute); }
+    .vote-status strong { color: var(--text); }
+    .vote-results[hidden] { display: none; }
+    .result-title { color: var(--dim); font-size: 13px; margin-bottom: 12px; }
+    .result-row { margin-bottom: 11px; }
+    .result-row:last-child { margin-bottom: 0; }
+    .result-label { display: flex; justify-content: space-between; gap: 10px; color: var(--text); font-size: 14px; margin-bottom: 6px; }
+    .result-label span:last-child { color: var(--mute); white-space: nowrap; }
+    .result-bar { height: 5px; background: var(--line); border-radius: 9px; overflow: hidden; }
+    .result-bar i { display: block; height: 100%; width: 0; background: #fff; }
+
+    .music-filter { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 14px; scrollbar-width: none; }
+    .music-filter::-webkit-scrollbar { display: none; }
+    .filter-button { border: 1px solid var(--line); background: var(--card); color: var(--mute); border-radius: 99px; padding: 9px 16px; font-size: 14px; white-space: nowrap; }
+    .filter-button.active { background: #fff; color: #000; border-color: #fff; font-weight: 700; }
+    .music-meta p { color: var(--dim); font-size: 12px; margin-bottom: 10px; }
+    .music-player { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 8px; background: #000; }
+    .music-player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .music-links { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+    .music-link { border: 1px solid var(--line); color: var(--text); text-decoration: none; font-size: 13px; font-weight: 600; border-radius: 8px; padding: 9px 12px; }
+
+    .quiz-panel { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px; margin-bottom: 12px; }
+    .quiz-topline { display: flex; justify-content: space-between; color: var(--dim); font-size: 13px; margin-bottom: 12px; }
+    .quiz-progress { height: 4px; background: var(--line); border-radius: 9px; overflow: hidden; margin-bottom: 18px; }
+    .quiz-progress-fill { height: 100%; width: 0; background: #fff; transition: width .2s; }
+    .quiz-question { font-size: 20px; font-weight: 800; line-height: 1.25; letter-spacing: -.4px; margin-bottom: 16px; }
+    .quiz-answers { display: grid; gap: 9px; }
+    .quiz-answer { width: 100%; text-align: left; border: 1px solid var(--line); background: #17171a; color: var(--text); border-radius: 10px; padding: 13px; font-size: 14px; line-height: 1.4; }
+    .quiz-answer:disabled { cursor: default; opacity: 1; }
+    .quiz-answer.correct { background: #12301f; border-color: #2f8f55; }
+    .quiz-answer.wrong { background: #36141a; border-color: #a33a44; }
+    .quiz-feedback { min-height: 40px; color: var(--mute); font-size: 14px; line-height: 1.5; margin-top: 14px; }
+    .quiz-result { text-align: center; padding: 8px 4px 0; }
+    .quiz-result p { color: var(--mute); font-size: 14px; line-height: 1.6; }
+    .quiz-score { font-size: 64px; font-weight: 900; letter-spacing: -3px; margin: 10px 0; }
+    .quiz-best { color: var(--dim); font-size: 12px; text-align: center; margin-top: 12px; }
+
+    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 10; background: rgba(0,0,0,.96); border-top: 1px solid var(--line); padding: 8px 6px calc(8px + env(safe-area-inset-bottom)); }
+    .nav-inner { max-width: 520px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+    .nav-button { border: none; background: transparent; color: var(--dim); display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 2px; font-size: 12px; border-radius: 8px; }
+    .nav-icon { font-size: 20px; line-height: 1; }
+    .nav-button.active { color: #000; background: #fff; font-weight: 700; }
+    .more-link { width: 100%; border: 1px solid var(--line); background: var(--card); color: var(--text); padding: 14px; border-radius: 10px; font-size: 14px; margin-top: 8px; text-align: left; }
+    .footer { color: #5c5c64; font-size: 12px; text-align: center; margin-top: 34px; }
   </style>
 </head>
 
@@ -706,7 +137,7 @@
 
     <div class="hero">
       <div class="hero-small">МУЗЫКАЛЬНОЕ СООБЩЕСТВО</div>
-      <h1>VIPERR<br><span>WORLD.</span></h1>
+      <h1>RR<span>slayerr</span></h1>
       <div class="hero-description">
         Kai Angel · 9mice · музыка и новости
       </div>
@@ -766,6 +197,7 @@
     </div>
 
     <button class="more-link" type="button" data-goto="news">Все новости →</button>
+    <button class="more-link" type="button" data-goto="memes">Мемы и моменты →</button>
 
     <div class="footer">VIPERR COMMUNITY RECAP · 2026</div>
   </section>
@@ -773,6 +205,7 @@
   <!-- НОВОСТИ -->
 
   <section class="page" id="news">
+    <button class="back-link" type="button" data-goto="home">← На главную</button>
     <h1 class="page-title">Новости</h1>
     <p class="page-subtitle">Музыкальные события и обновления.</p>
 
@@ -814,57 +247,20 @@
   <section class="page" id="vote">
     <h1 class="page-title">Голосование</h1>
     <p class="page-subtitle">
-      Выбери любимый трек. Голос можно изменить или отменить.
+      Выбери лучший трек с каждого альбома. Голос можно изменить или отменить.
     </p>
 
-    <div id="tracks">
-
-      <div class="track-card" data-track="No Fear">
-        <div class="track-row">
-          <div class="track-info">
-            <div class="track-number">01</div>
-            <div>
-              <div class="track-name">No Fear</div>
-              <div class="track-artist">9mice</div>
-            </div>
-          </div>
-          <span class="track-check"></span>
-        </div>
-      </div>
-
-      <div class="track-card" data-track="Jealous">
-        <div class="track-row">
-          <div class="track-info">
-            <div class="track-number">02</div>
-            <div>
-              <div class="track-name">Jealous</div>
-              <div class="track-artist">9mice · Егор Крид · тёмный принц · madk1d</div>
-            </div>
-          </div>
-          <span class="track-check"></span>
-        </div>
-      </div>
-
-      <div class="track-card" data-track="andy warhol">
-        <div class="track-row">
-          <div class="track-info">
-            <div class="track-number">03</div>
-            <div>
-              <div class="track-name">andy warhol</div>
-              <div class="track-artist">Kai Angel</div>
-            </div>
-          </div>
-          <span class="track-check"></span>
-        </div>
-      </div>
-
-    </div>
+    <div class="music-filter" id="pollTabs"></div>
+    <div class="poll-title" id="pollTitle"></div>
+    <div id="tracks"></div>
 
     <button class="vote-button" id="voteButton" disabled>Выбери трек</button>
 
     <button class="cancel-button" id="cancelVote" style="display:none">
       Отменить мой голос
     </button>
+
+    <div class="vote-results" id="voteResults" aria-live="polite" hidden></div>
 
     <div class="vote-status" id="voteStatus" aria-live="polite">
       <strong>Твой голос ещё не учтён.</strong><br>
@@ -878,6 +274,7 @@
   <!-- МЕМЫ -->
 
   <section class="page" id="memes">
+    <button class="back-link" type="button" data-goto="home">← На главную</button>
     <h1 class="page-title">Мемы и моменты</h1>
     <p class="page-subtitle">Избранные моменты из мира VIPERR.</p>
 
@@ -1042,7 +439,7 @@
 
     <div class="quiz-panel">
       <div class="quiz-topline">
-        <span id="quizCounter">5 ВОПРОСОВ</span>
+        <span id="quizCounter">10 вопросов</span>
         <span id="quizPoints">0 ОЧКОВ</span>
       </div>
 
@@ -1055,7 +452,7 @@
           <div class="hero-small">VIPERR COMMUNITY CHALLENGE</div>
           <h2 class="quiz-question">Готов проверить свои знания?</h2>
           <p>
-            5 вопросов о Kai Angel, 9mice и VIPERR.
+            10 вопросов о Kai Angel, 9mice и VIPERR.
             За каждый правильный ответ начисляется 1 балл.
           </p>
           <button class="quiz-next" id="quizStart" type="button">
@@ -1083,19 +480,9 @@
       Главная
     </button>
 
-    <button class="nav-button" data-page="news">
-      <span class="nav-icon">▤</span>
-      Новости
-    </button>
-
     <button class="nav-button" data-page="vote">
       <span class="nav-icon">♡</span>
       Голос
-    </button>
-
-    <button class="nav-button" data-page="memes">
-      <span class="nav-icon">▧</span>
-      Мемы
     </button>
 
     <button class="nav-button" data-page="music">
@@ -1121,8 +508,8 @@
     try {
       tg.ready();
       tg.expand();
-      tg.setHeaderColor("#202226");
-      tg.setBackgroundColor("#202226");
+      tg.setHeaderColor("#000000");
+      tg.setBackgroundColor("#000000");
     } catch (error) {
       console.warn("Часть функций Telegram недоступна.");
     }
@@ -1246,7 +633,7 @@
     });
 
     navButtons.forEach(button => {
-      const isActive = button.dataset.page === pageName;
+      const isActive = button.dataset.page === (pageName === "news" || pageName === "memes" ? "home" : pageName);
       button.classList.toggle("active", isActive);
 
       if (isActive) {
@@ -1257,6 +644,14 @@
     });
 
     setPlayers(pageName === "music");
+
+    if (pageName !== "vote") {
+      document.querySelectorAll(".track-player").forEach(el => el.remove());
+    }
+
+    if (pageName === "vote" && typeof loadResults === "function") {
+      loadResults();
+    }
     updateBackButton();
 
     window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
@@ -1280,18 +675,170 @@
     }
   } catch (error) { /* старая версия Telegram */ }
 
-  // ГОЛОСОВАНИЕ (выбор любимого трека, хранится у пользователя)
+  // ===== НАСТРОЙКИ SUPABASE: вставь свои значения =====
+  const SUPABASE_URL = "ВСТАВЬ_URL_ПРОЕКТА";
+  const SUPABASE_KEY = "ВСТАВЬ_ПУБЛИЧНЫЙ_КЛЮЧ";
+  // =====================================================
 
-  const trackCards = document.querySelectorAll(".track-card");
+  const remoteOn =
+    /^https:\/\//.test(SUPABASE_URL) &&
+    SUPABASE_KEY.length > 20 &&
+    !SUPABASE_KEY.startsWith("ВСТАВЬ");
+
+  const voteResults = document.getElementById("voteResults");
+  voteResults.hidden = !remoteOn;
+
+  async function rpc(name, body) {
+    const headers = {
+      "Content-Type": "application/json",
+      apikey: SUPABASE_KEY
+    };
+
+    // Старые ключи — JWT (начинаются с eyJ), новые publishable — нет.
+    if (SUPABASE_KEY.startsWith("eyJ")) {
+      headers.Authorization = "Bearer " + SUPABASE_KEY;
+    }
+
+    const response = await fetch(SUPABASE_URL + "/rest/v1/rpc/" + name, {
+      method: "POST",
+      headers,
+      body: JSON.stringify(body || {})
+    });
+
+    if (!response.ok) {
+      throw new Error("HTTP " + response.status);
+    }
+
+    const text = await response.text();
+    return text ? JSON.parse(text) : null;
+  }
+
+  function voterId() {
+    const tgId = tg && tg.initDataUnsafe && tg.initDataUnsafe.user
+      ? tg.initDataUnsafe.user.id
+      : null;
+
+    if (tgId) return "tg_" + tgId;
+
+    try {
+      let id = localStorage.getItem("rrslayerr_anon_id");
+
+      if (!id) {
+        id = "web_" + Math.random().toString(36).slice(2) + Date.now().toString(36);
+        localStorage.setItem("rrslayerr_anon_id", id);
+      }
+
+      return id;
+    } catch (e) {
+      return "web_" + Math.random().toString(36).slice(2);
+    }
+  }
+
+  function votesWord(n) {
+    const last = n % 10;
+    const lastTwo = n % 100;
+
+    if (lastTwo >= 11 && lastTwo <= 14) return "голосов";
+    if (last === 1) return "голос";
+    if (last >= 2 && last <= 4) return "голоса";
+    return "голосов";
+  }
+
+  const POLLS = {
+    shh1: {
+      label: "Shh…",
+      title: "Лучший трек с альбома «Shh…»",
+      tracks: ["TV", "Mulholland", "evil icon baby", "pleasure", "NAKED", "Razorblade kiss", "Pretty Girls", "andy warhol", "1 more", "BABYLON", "le royal monceau gatsby séance", "Limousine Music", "yes i glow in the dark but also i am the dark", "Flowers"]
+    },
+    shh2: {
+      label: "Shh!",
+      title: "Лучший трек с альбома «Shh!»",
+      tracks: ["Shh!", "chateau", "gladiator", "OFFICE SONG", "david bowie", "having fun", "Leopard Red", "Sting", "ew", "STFU!", "1971 Rockstar", "does it hurt?", "Madam 2", "chrome hearts"]
+    },
+    main: {
+      label: "Общий",
+      title: "Любимый трек",
+      tracks: ["No Fear", "Jealous", "andy warhol"]
+    }
+  };
+
+  const pollTabs = document.getElementById("pollTabs");
+  const pollTitle = document.getElementById("pollTitle");
+  const tracksBox = document.getElementById("tracks");
   const voteButton = document.getElementById("voteButton");
   const cancelButton = document.getElementById("cancelVote");
   const voteStatus = document.getElementById("voteStatus");
 
-  const STORAGE_KEY = "rrslayerr_selected_track";
-  const validTracks = ["No Fear", "Jealous", "andy warhol"];
+  let currentPoll = "shh1";
+  const picked = {};
+  const saved = {};
 
-  let selectedTrack = null;
-  let savedTrack = null;
+  const pollKey = id => id === "main" ? "rrslayerr_selected_track" : "rrslayerr_vote_" + id;
+
+  function renderResults(rows) {
+    const poll = POLLS[currentPoll];
+    const counts = {};
+    poll.tracks.forEach(track => { counts[track] = 0; });
+
+    (rows || []).forEach(row => {
+      if (Object.prototype.hasOwnProperty.call(counts, row.track)) {
+        counts[row.track] = Number(row.total) || 0;
+      }
+    });
+
+    const total = poll.tracks.reduce((sum, track) => sum + counts[track], 0);
+    const top = poll.tracks
+      .filter(track => counts[track] > 0)
+      .sort((a, b) => counts[b] - counts[a])
+      .slice(0, 5);
+
+    voteResults.replaceChildren();
+
+    const title = document.createElement("div");
+    title.className = "result-title";
+    title.textContent = total
+      ? "Результаты: " + total + " " + votesWord(total)
+      : "Голосов пока нет. Будь первым.";
+    voteResults.appendChild(title);
+
+    top.forEach(track => {
+      const percent = Math.round(counts[track] / total * 100);
+
+      const row = document.createElement("div");
+      row.className = "result-row";
+
+      const label = document.createElement("div");
+      label.className = "result-label";
+
+      const name = document.createElement("span");
+      name.textContent = track;
+
+      const value = document.createElement("span");
+      value.textContent = counts[track] + " · " + percent + "%";
+
+      label.append(name, value);
+
+      const bar = document.createElement("div");
+      bar.className = "result-bar";
+
+      const fill = document.createElement("i");
+      fill.style.width = percent + "%";
+      bar.appendChild(fill);
+
+      row.append(label, bar);
+      voteResults.appendChild(row);
+    });
+  }
+
+  function loadResults() {
+    if (!remoteOn) return Promise.resolve();
+
+    const poll = currentPoll;
+
+    return rpc("get_results", { p_poll: poll })
+      .then(rows => { if (poll === currentPoll) renderResults(rows); })
+      .catch(() => { voteResults.textContent = "Результаты пока недоступны."; });
+  }
 
   function setVoteStatus(title, text) {
     voteStatus.replaceChildren();
@@ -1305,108 +852,256 @@
   }
 
   function renderVote() {
-    trackCards.forEach(card => {
-      const isSelected = card.dataset.track === selectedTrack;
+    const selected = picked[currentPoll] || null;
+    const savedTrack = saved[currentPoll] || null;
+
+    tracksBox.querySelectorAll(".track-card").forEach(card => {
+      const isSelected = card.dataset.track === selected;
 
       card.classList.toggle("selected", isSelected);
       card.setAttribute("aria-checked", String(isSelected));
-
-      card.querySelector(".track-check").textContent =
-        isSelected ? "ВЫБРАНО ✓" : "";
+      card.querySelector(".track-check").textContent = isSelected ? "Выбрано" : "";
     });
 
-    if (!selectedTrack) {
+    if (!selected) {
       voteButton.disabled = true;
       voteButton.textContent = "Выбери трек";
       cancelButton.style.display = "none";
-
-      setVoteStatus(
-        "Ты ещё не выбрал трек.",
-        "Нажми на карточку, чтобы выбрать любимый."
-      );
-    } else if (selectedTrack === savedTrack) {
+      setVoteStatus("Ты ещё не выбрал трек.", "Нажми на трек в списке.");
+    } else if (selected === savedTrack) {
       voteButton.disabled = true;
-      voteButton.textContent = "Выбор сохранён ✓";
+      voteButton.textContent = "Выбор сохранён";
       cancelButton.style.display = "block";
-
       setVoteStatus(
-        "Твой любимый трек: " + savedTrack + ".",
-        "Выбор запоминается у тебя. Общий счётчик голосов пока не ведётся."
+        "Твой выбор: " + savedTrack + ".",
+        remoteOn
+          ? "Голос учтён в общих результатах."
+          : "Выбор запоминается у тебя. Общий счётчик пока не подключён."
       );
     } else {
       voteButton.disabled = false;
       voteButton.textContent = "Сохранить выбор";
-      cancelButton.style.display = "block";
-
-      setVoteStatus(
-        "Выбрано: " + selectedTrack + ".",
-        "Нажми «Сохранить выбор», чтобы запомнить его."
-      );
+      cancelButton.style.display = savedTrack ? "block" : "none";
+      setVoteStatus("Выбрано: " + selected + ".", "Нажми «Сохранить выбор», чтобы проголосовать.");
     }
   }
 
-  function selectTrack(card) {
-    selectedTrack = card.dataset.track;
-    renderVote();
-    haptic();
+  // Id видео YouTube: трек играет прямо в карточке.
+  // Для треков без id кнопка открывает поиск на YouTube.
+  const TRACK_EMBEDS = {
+    "No Fear": "tkR_mQqGLm0",
+    "TV": "7HyaeF9UPo8",
+    "Razorblade kiss": "L5HemZL-vEs",
+    "yes i glow in the dark but also i am the dark": "yei9d7zDkps",
+    "gladiator": "otThRmkPnI0"
+  };
+
+  const TRACK_ARTISTS = {
+    "No Fear": "9mice",
+    "Jealous": "9mice Егор Крид"
+  };
+
+  function playTrack(card, name) {
+    const embedId = TRACK_EMBEDS[name];
+
+    if (!embedId) {
+      const url = "https://www.youtube.com/results?search_query=" +
+        encodeURIComponent((TRACK_ARTISTS[name] || "Kai Angel") + " " + name);
+
+      if (tg && tg.openLink) {
+        tg.openLink(url);
+      } else {
+        window.open(url, "_blank", "noopener");
+      }
+      return;
+    }
+
+    const opened = card.querySelector(".track-player");
+
+    document.querySelectorAll(".track-player").forEach(el => el.remove());
+
+    if (opened) return;
+
+    const box = document.createElement("div");
+    box.className = "track-player";
+
+    const frame = document.createElement("iframe");
+    frame.src = "https://www.youtube-nocookie.com/embed/" + embedId + "?autoplay=1&rel=0";
+    frame.title = name;
+    frame.allow = "autoplay; encrypted-media; picture-in-picture";
+    frame.allowFullscreen = true;
+
+    box.appendChild(frame);
+    card.appendChild(box);
   }
 
-  const tracksBox = document.getElementById("tracks");
-  tracksBox.setAttribute("role", "radiogroup");
-  tracksBox.setAttribute("aria-label", "Выбор любимого трека");
+  function renderTracks() {
+    const poll = POLLS[currentPoll];
 
-  trackCards.forEach(card => {
-    card.setAttribute("role", "radio");
-    card.setAttribute("aria-checked", "false");
-    card.tabIndex = 0;
+    pollTitle.textContent = poll.title;
+    tracksBox.replaceChildren();
+    tracksBox.setAttribute("role", "radiogroup");
+    tracksBox.setAttribute("aria-label", poll.title);
 
-    card.addEventListener("click", () => selectTrack(card));
+    poll.tracks.forEach((name, index) => {
+      const card = document.createElement("div");
+      card.className = "track-card";
+      card.dataset.track = name;
+      card.setAttribute("role", "radio");
+      card.setAttribute("aria-checked", "false");
+      card.tabIndex = 0;
 
-    card.addEventListener("keydown", event => {
-      if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
-        selectTrack(card);
-      }
+      const row = document.createElement("div");
+      row.className = "track-row";
+
+      const info = document.createElement("div");
+      info.className = "track-info";
+
+      const number = document.createElement("div");
+      number.className = "track-number";
+      number.textContent = String(index + 1).padStart(2, "0");
+
+      const title = document.createElement("div");
+      title.className = "track-name";
+      title.textContent = name;
+
+      info.append(number, title);
+
+      const check = document.createElement("span");
+      check.className = "track-check";
+
+      const play = document.createElement("button");
+      play.type = "button";
+      play.className = "play-btn";
+      play.textContent = "▶";
+      play.setAttribute("aria-label", "Слушать: " + name);
+      play.addEventListener("click", event => {
+        event.stopPropagation();
+        playTrack(card, name);
+      });
+
+      const actions = document.createElement("div");
+      actions.className = "track-actions";
+      actions.append(check, play);
+
+      row.append(info, actions);
+      card.appendChild(row);
+
+      const select = () => {
+        picked[currentPoll] = name;
+        renderVote();
+        haptic();
+      };
+
+      card.addEventListener("click", select);
+      card.addEventListener("keydown", event => {
+        if (event.target !== card) return;
+
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          select();
+        }
+      });
+
+      tracksBox.appendChild(card);
     });
-  });
+  }
 
+  function renderPollTabs() {
+    pollTabs.replaceChildren();
+
+    Object.keys(POLLS).forEach(id => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "filter-button" + (id === currentPoll ? " active" : "");
+      button.textContent = POLLS[id].label;
+      button.setAttribute("aria-pressed", String(id === currentPoll));
+
+      button.addEventListener("click", () => {
+        currentPoll = id;
+        renderPollTabs();
+        renderTracks();
+        renderVote();
+        loadResults();
+      });
+
+      pollTabs.appendChild(button);
+    });
+  }
+
+  renderPollTabs();
+  renderTracks();
   renderVote();
 
-  storage.get(STORAGE_KEY).then(value => {
-    if (validTracks.includes(value)) {
-      savedTrack = value;
-      selectedTrack = value;
-    }
-    renderVote();
-  });
+  Object.keys(POLLS).forEach(id => {
+    storage.get(pollKey(id)).then(value => {
+      if (POLLS[id].tracks.includes(value)) {
+        saved[id] = value;
+        picked[id] = value;
 
-  voteButton.addEventListener("click", () => {
-    if (!selectedTrack) return;
-
-    const track = selectedTrack;
-
-    storage.set(STORAGE_KEY, track).then(ok => {
-      if (!ok) {
-        setVoteStatus(
-          "Не удалось сохранить выбор.",
-          "Попробуй ещё раз чуть позже."
-        );
-        return;
+        // Тихо досылаем прежний выбор на сервер (повтор безопасен).
+        if (remoteOn) {
+          rpc("cast_vote", { p_poll: id, p_user: voterId(), p_track: value })
+            .then(() => { if (id === currentPoll) loadResults(); })
+            .catch(() => {});
+        }
       }
 
-      savedTrack = track;
       renderVote();
-      haptic("success");
     });
   });
 
-  cancelButton.addEventListener("click", () => {
-    storage.remove(STORAGE_KEY).then(() => {
-      savedTrack = null;
-      selectedTrack = null;
-      renderVote();
-      haptic();
-    });
+  loadResults();
+
+  voteButton.addEventListener("click", async () => {
+    const poll = currentPoll;
+    const track = picked[poll];
+
+    if (!track) return;
+
+    voteButton.disabled = true;
+
+    try {
+      if (remoteOn) {
+        await rpc("cast_vote", { p_poll: poll, p_user: voterId(), p_track: track });
+      }
+
+      const ok = await storage.set(pollKey(poll), track);
+
+      if (!ok && !remoteOn) {
+        throw new Error("storage");
+      }
+    } catch (error) {
+      setVoteStatus("Не удалось сохранить голос.", "Проверь интернет и попробуй ещё раз.");
+      voteButton.disabled = false;
+      return;
+    }
+
+    saved[poll] = track;
+    renderVote();
+    haptic("success");
+    loadResults();
+  });
+
+  cancelButton.addEventListener("click", async () => {
+    const poll = currentPoll;
+
+    try {
+      if (remoteOn) {
+        await rpc("cancel_vote", { p_poll: poll, p_user: voterId() });
+      }
+    } catch (error) {
+      setVoteStatus("Не удалось отменить голос.", "Проверь интернет и попробуй ещё раз.");
+      return;
+    }
+
+    await storage.remove(pollKey(poll));
+
+    delete saved[poll];
+    delete picked[poll];
+    renderVote();
+    haptic();
+    loadResults();
   });
 
   // ФИЛЬТР МУЗЫКИ
@@ -1437,63 +1132,29 @@
 
   // ВИКТОРИНА VIPERR COMMUNITY RECAP
 
-  const quizQuestions = [
-    {
-      question: "Когда был создан Telegram-канал Kai Angel?",
-      answers: [
-        "4 февраля 2020 года",
-        "15 марта 2021 года",
-        "10 августа 2019 года",
-        "22 декабря 2022 года"
-      ],
-      correct: 0,
-      explanation: "Telegram-канал Kai Angel был создан 4 февраля 2020 года."
-    },
-    {
-      question: "В каком городе родился Kai Angel?",
-      answers: [
-        "В Москве",
-        "В Брянске",
-        "В Санкт-Петербурге",
-        "Во Владивостоке"
-      ],
-      correct: 1,
-      explanation: "Kai Angel родился в Брянске."
-    },
-    {
-      question: "Из какого города рэпер 9mice?",
-      answers: [
-        "Из Владивостока",
-        "Из Хабаровска",
-        "Из Новосибирска",
-        "Из Екатеринбурга"
-      ],
-      correct: 0,
-      explanation: "9mice родом из Владивостока."
-    },
-    {
-      question: "В каком году Kai Angel и 9mice записали свой первый совместный трек?",
-      answers: [
-        "В 2020 году",
-        "В 2021 году",
-        "В 2022 году",
-        "В 2023 году"
-      ],
-      correct: 2,
-      explanation: "Первый фит ребята записали в 2022 году."
-    },
-    {
-      question: "Сколько было бифов в 2023 году?",
-      answers: [
-        "Один",
-        "Два",
-        "Три",
-        "Многа"
-      ],
-      correct: 3,
-      explanation: "Многа. Кто в теме, тот поймёт."
-    }
+  const quizPool = [
+    { question: "Как зовут Kai Angel на самом деле?", answers: ["Дмитрий Ицков", "Сергей Дмитриев", "Дмитрий Иванов", "Артём Ицков"], correct: 0, explanation: "Настоящее имя Kai Angel — Дмитрий Ицков. Сергей Дмитриев — это 9mice." },
+    { question: "Под каким именем Kai Angel выпускал музыку до 2022 года?", answers: ["zavet", "Kaidan", "Soloist", "димайс"], correct: 0, explanation: "До весны 2022 года он выступал как zavet, а потом объявил, что zavet «умер»." },
+    { question: "В каком городе родился Kai Angel?", answers: ["В Брянске", "В Москве", "В Курске", "Во Владивостоке"], correct: 0, explanation: "Kai Angel родился 4 февраля 1997 года в Брянске." },
+    { question: "Какой альбом вышел у Kai Angel ещё под именем zavet?", answers: ["«Готика»", "«Heavy Metal»", "«God System»", "«damage»"], correct: 0, explanation: "«Готика» — альбом zavet. Остальные вышли уже под именем Kai Angel." },
+    { question: "Чем Kai Angel занимался до музыки?", answers: ["Снимал фэшн-видео", "Играл в рок-группе", "Работал барменом", "Тренировал биатлонистов"], correct: 0, explanation: "Первым его ремеслом была камера: он снимал фэшн-видео и клипы для других." },
+    { question: "В каком году сложился дуэт Viperr?", answers: ["В 2023", "В 2021", "В 2022", "В 2025"], correct: 0, explanation: "Тандем Kai Angel и 9mice сложился в 2023 году, тогда же вышел «Heavy Metal»." },
+    { question: "Какой трек Viperr издание The Flow назвало песней года?", answers: ["«LIPSTICK»", "«Jealous»", "«No Fear»", "«andy warhol»"], correct: 0, explanation: "Хит дуэта «LIPSTICK» вышел в 2023 году." },
+    { question: "Какие альбомы Kai Angel и 9mice выпустили вместе?", answers: ["«Heavy Metal» и «Heavy Metal 2»", "«Shh…» и «Shh!»", "«damage» и «Asphalt»", "«Soloist» и «Kaidan»"], correct: 0, explanation: "Совместные альбомы дуэта — «Heavy Metal» и «Heavy Metal 2»." },
+    { question: "Как зовут 9mice на самом деле?", answers: ["Сергей Дмитриев", "Дмитрий Ицков", "Сергей Ицков", "Дмитрий Сергеев"], correct: 0, explanation: "Настоящее имя 9mice — Сергей Дмитриев." },
+    { question: "Где 9mice провёл детство?", answers: ["В Петропавловске-Камчатском", "Во Владивостоке", "В Хабаровске", "В Магадане"], correct: 0, explanation: "Он родился 27 августа 2000 года во Владивостоке, но детство прошло в Петропавловске-Камчатском." },
+    { question: "Как назывался дебютный альбом 9mice, вышедший в 2021 году?", answers: ["«Soloist»", "«Asphalt»", "«Kaidan»", "«Heavy Metal»"], correct: 0, explanation: "Дебютом стал альбом «Soloist» из семи треков. Псевдоним 9mice появился чуть позже." },
+    { question: "Откуда в псевдониме 9mice слово «Майс»?", answers: ["Фамилия дедушки-немца звучит похоже", "Так звали его кота", "Это сокращение от Music", "Так называется район Владивостока"], correct: 0, explanation: "Он рассказывал, что у деда-немца похожая фамилия, а цифру 9 выбрал, потому что верит в неё." },
+    { question: "В каком городе 9mice несколько лет подрабатывал моделью?", answers: ["В Барселоне", "В Милане", "В Париже", "В Лондоне"], correct: 0, explanation: "Несколько лет он работал моделью в модных домах Барселоны." },
+    { question: "В каком городе полиция задержала рэперов на съёмке клипа в ноябре 2024 года?", answers: ["В Лос-Анджелесе", "В Майами", "В Нью-Йорке", "В Париже"], correct: 0, explanation: "Полиция Лос-Анджелеса приняла съёмку клипа с машинами и оружием за настоящее происшествие." },
+    { question: "Как называют фанатов Viperr?", answers: ["Вайперы", "Мышки", "Ангелы", "Кайфанты"], correct: 0, explanation: "Поклонники называют себя вайперами, это целая субкультура." },
+    { question: "Что верно про альбомы «Shh…» и «Shh!»?", answers: ["Вышли с разницей в неделю, по 14 треков", "Вышли в один день", "«Shh!» вышел раньше «Shh…»", "В каждом по 20 треков"], correct: 0, explanation: "«Shh…» вышел 4 сентября 2026 года, «Shh!» через неделю, 11 сентября. В каждом по 14 треков." },
+    { question: "Какой из альбомов 2026 года в основном русскоязычный трэп?", answers: ["«Shh!»", "«Shh…»", "Оба", "Ни один"], correct: 0, explanation: "По описанию «Сноба», «Shh…» — англоязычный поп-материал, а «Shh!» — русский трэп." },
+    { question: "Какой по счёту сольный альбом Kai Angel «damage» (сентябрь 2025)?", answers: ["Пятый", "Первый", "Третий", "Десятый"], correct: 0, explanation: "«damage» вышел 5 сентября 2025 года и стал пятым сольным альбомом Kai Angel." }
   ];
+
+  const QUIZ_LENGTH = 10;
+  let quizQuestions = [];
 
   const quizContent = document.getElementById("quizContent");
   const quizCounter = document.getElementById("quizCounter");
@@ -1501,7 +1162,7 @@
   const quizProgress = document.getElementById("quizProgress");
   const quizBest = document.getElementById("quizBest");
 
-  const QUIZ_BEST_KEY = "viperr_recap_quiz_best_v2";
+  const QUIZ_BEST_KEY = "viperr_recap_quiz_best_v3";
 
   let quizIndex = 0;
   let quizScore = 0;
@@ -1523,12 +1184,13 @@
       const best = Number(value || 0);
 
       quizBest.textContent = best > 0
-        ? "Твой лучший результат: " + best + " / " + quizQuestions.length
+        ? "Твой лучший результат: " + best + " / " + QUIZ_LENGTH
         : "Лучший результат появится после прохождения.";
     });
   }
 
   function startQuiz() {
+    quizQuestions = shuffle(quizPool).slice(0, QUIZ_LENGTH);
     quizIndex = 0;
     quizScore = 0;
     quizAnswered = false;
@@ -1665,9 +1327,9 @@
 
     if (quizScore === quizQuestions.length) {
       message = "Идеально! Ты отлично знаешь историю VIPERR.";
-    } else if (quizScore >= 4) {
+    } else if (quizScore >= 8) {
       message = "Очень сильный результат. Ты отлично разбираешься в теме!";
-    } else if (quizScore >= 3) {
+    } else if (quizScore >= 5) {
       message = "Неплохо! Ещё немного — и будет отличный результат.";
     }
 
