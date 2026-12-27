@@ -73,6 +73,8 @@
     .play-btn { width: 36px; height: 36px; flex-shrink: 0; border-radius: 50%; border: 1px solid var(--dim); background: transparent; color: inherit; font-size: 13px; }
     .track-player { position: relative; aspect-ratio: 16 / 9; margin-top: 10px; border-radius: 8px; overflow: hidden; background: #000; }
     .track-player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .track-progress { height: 3px; background: rgba(128,128,128,.35); border-radius: 9px; margin-top: 10px; overflow: hidden; }
+    .track-progress i { display: block; height: 100%; width: 0; background: currentColor; }
     .vote-button, .quiz-next { width: 100%; border: none; background: #fff; color: #000; padding: 15px; border-radius: 10px; font-size: 15px; font-weight: 800; margin-top: 14px; }
     .vote-button:disabled, .quiz-next:disabled { background: #26262b; color: var(--dim); cursor: default; }
     .cancel-button { width: 100%; border: 1px solid var(--line); background: transparent; color: var(--mute); padding: 13px; border-radius: 10px; font-size: 14px; margin-top: 8px; }
@@ -646,6 +648,7 @@
     setPlayers(pageName === "music");
 
     if (pageName !== "vote") {
+      stopAudio();
       document.querySelectorAll(".track-player").forEach(el => el.remove());
     }
 
@@ -901,7 +904,125 @@
     "Jealous": "9mice Егор Крид"
   };
 
-  function playTrack(card, name) {
+  // Полные файлы: положи mp3 рядом с index.html и впиши путь.
+  // Пример: "chateau": "audio/chateau.mp3"
+  const TRACK_AUDIO = {
+  };
+
+  const audio = new Audio();
+  audio.preload = "none";
+
+  const previewCache = {};
+  let activeBtn = null;
+  let activeBar = null;
+  let playToken = 0;
+
+  function stopAudio() {
+    playToken++;
+    audio.pause();
+
+    if (activeBtn) activeBtn.textContent = "▶";
+    if (activeBar) activeBar.remove();
+
+    activeBtn = null;
+    activeBar = null;
+  }
+
+  audio.addEventListener("timeupdate", () => {
+    if (activeBar && audio.duration) {
+      activeBar.firstChild.style.width =
+        (audio.currentTime / audio.duration * 100) + "%";
+    }
+  });
+
+  audio.addEventListener("ended", stopAudio);
+  audio.addEventListener("error", stopAudio);
+
+  function normTitle(text) {
+    return String(text || "")
+      .toLowerCase()
+      .replace(/\(.*?\)/g, "")
+      .replace(/[^a-zа-я0-9]+/g, " ")
+      .trim();
+  }
+
+  // Берём 30-секундный фрагмент из каталога Apple (без YouTube).
+  async function resolveAudio(name) {
+    if (TRACK_AUDIO[name]) return TRACK_AUDIO[name];
+    if (Object.prototype.hasOwnProperty.call(previewCache, name)) return previewCache[name];
+
+    try {
+      const artist = TRACK_ARTISTS[name] || "Kai Angel";
+      const artistKey = normTitle(artist.split(" ")[0] === "9mice" ? "9mice" : artist);
+      const url = "https://itunes.apple.com/search?media=music&entity=song&limit=25&term=" +
+        encodeURIComponent(artist + " " + name);
+
+      const response = await fetch(url);
+      const data = await response.json();
+
+      const hit = (data.results || []).find(item =>
+        item.previewUrl &&
+        normTitle(item.trackName) === normTitle(name) &&
+        normTitle(item.artistName).includes(artistKey)
+      );
+
+      previewCache[name] = hit ? hit.previewUrl : null;
+      return previewCache[name];
+    } catch (error) {
+      return null;
+    }
+  }
+
+  async function playTrack(card, name, button) {
+    if (activeBtn === button) {
+      if (audio.paused) {
+        audio.play().catch(() => {});
+        button.textContent = "⏸";
+      } else {
+        audio.pause();
+        button.textContent = "▶";
+      }
+      return;
+    }
+
+    stopAudio();
+    document.querySelectorAll(".track-player").forEach(el => el.remove());
+
+    const token = ++playToken;
+    button.textContent = "…";
+
+    const src = await resolveAudio(name);
+
+    if (token !== playToken) {
+      button.textContent = "▶";
+      return;
+    }
+
+    if (!src) {
+      button.textContent = "▶";
+      playFallback(card, name);
+      return;
+    }
+
+    audio.src = src;
+    activeBtn = button;
+
+    const bar = document.createElement("div");
+    bar.className = "track-progress";
+    bar.appendChild(document.createElement("i"));
+    card.appendChild(bar);
+    activeBar = bar;
+
+    try {
+      await audio.play();
+      button.textContent = "⏸";
+    } catch (error) {
+      stopAudio();
+      playFallback(card, name);
+    }
+  }
+
+  function playFallback(card, name) {
     const embedId = TRACK_EMBEDS[name];
 
     if (!embedId) {
@@ -936,6 +1057,8 @@
   }
 
   function renderTracks() {
+    stopAudio();
+
     const poll = POLLS[currentPoll];
 
     pollTitle.textContent = poll.title;
@@ -977,7 +1100,7 @@
       play.setAttribute("aria-label", "Слушать: " + name);
       play.addEventListener("click", event => {
         event.stopPropagation();
-        playTrack(card, name);
+        playTrack(card, name, play);
       });
 
       const actions = document.createElement("div");
